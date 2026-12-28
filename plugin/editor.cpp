@@ -55,8 +55,10 @@ wxColour ColourFor(wxString name, const Theme& t)
 
 void Recolour(EditorColourSet& set, const Theme& t)
 {
-    for (const wxString& language : set.GetAllHighlightLanguages()) {
-        const HighlightLanguage id = set.GetHighlightLanguage(language);
+    std::vector<HighlightLanguage> languages = {HL_NONE};   // stands for plain text, which the list below leaves out
+    for (const wxString& name : set.GetAllHighlightLanguages())
+        languages.push_back(set.GetHighlightLanguage(name));
+    for (const HighlightLanguage& id : languages) {
         for (int i = 0; i < set.GetOptionCount(id); ++i) {
             OptionColour* option = set.GetOptionByIndex(id, i);
             if (!option)
@@ -169,6 +171,7 @@ namespace {
 template <class Base> struct Styles : Base {
     static auto Of(Base& logger) -> decltype((logger.*(&Styles::style))) { return logger.*(&Styles::style); }
     static bool Fixed(Base& logger) { return logger.*(&Styles::fixed); }
+    static auto Control(Base& logger) { return logger.*(&Styles::control); }
 };
 
 wxFont LogFont(bool fixed)
@@ -190,8 +193,14 @@ void DressLogs()
             continue;
         logger->UpdateSettings();
         if (auto* text = dynamic_cast<TextCtrlLogger*>(logger)) {
+            const wxFont font = LogFont(Styles<TextCtrlLogger>::Fixed(*text));
             for (wxTextAttr& style : Styles<TextCtrlLogger>::Of(*text))
-                style.SetFont(LogFont(Styles<TextCtrlLogger>::Fixed(*text)));
+                style.SetFont(font);
+            // Rich text remembers how each line was written, so old lines are repainted as well.
+            if (wxTextCtrl* control = Styles<TextCtrlLogger>::Control(*text)) {
+                control->SetFont(font);
+                control->SetStyle(0, control->GetLastPosition(), wxTextAttr(Current().text, Current().editor, font));
+            }
         } else if (auto* list = dynamic_cast<ListCtrlLogger*>(logger)) {
             for (auto& style : Styles<ListCtrlLogger>::Of(*list))
                 style.font = LogFont(Styles<ListCtrlLogger>::Fixed(*list));

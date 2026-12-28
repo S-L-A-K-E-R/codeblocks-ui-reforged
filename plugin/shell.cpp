@@ -14,7 +14,6 @@
 #include <wx/menu.h>
 #include <wx/regex.h>
 #include <wx/sizer.h>
-#include <wx/textctrl.h>
 #include <wx/xrc/xmlres.h>
 #include <algorithm>
 
@@ -317,14 +316,15 @@ private:
         if (index < 0 || !m_items[index].enabled)
             return;
         const Item item = m_items[index];
-        const wxPoint below = ClientToScreen(wxPoint(item.place.left, item.place.bottom));
+        SetToolTip(wxString());   // or it would sit on top of the menu about to open
+        const wxPoint below = ClientToScreen(wxPoint(item.place.left, item.place.bottom + Dip(Handle(this), 3)));
         switch (item.type) {
             case MenuItem: OpenMenu(item.id); break;
             case Overflow: OpenOverflow(below); break;
             case Search:   m_actions.openPalette(); break;
             case Target:   PickTarget(below); break;
             case Command:  RunCommand(item.id); break;
-            case Theme:    m_actions.openThemeMenu(ClientToScreen(wxPoint(item.place.right, item.place.bottom))); break;
+            case Theme:    m_actions.openThemeMenu(below); break;
             case Minimize: m_frame->Iconize(); break;
             case Maximize: ToggleMaximize(); break;
             case Close:    m_frame->Close(); break;
@@ -674,6 +674,7 @@ private:
         if (index < 0)
             return;
         const Item item = m_items[index];
+        SetToolTip(wxString());
         switch (item.type) {
             case Page: {
                 wxAuiPaneInfo& pane = Docking()->GetPane("ManagementPane");
@@ -947,17 +948,6 @@ void Shell::UpdateArt()
         book->SetMeasuringFont(UiFont(Handle(book)));
         book->Refresh();
     });
-    // Plain text logs come in 8 point Arial; the interface font is easier on the eyes.
-    const wxAuiPaneInfo& logs = Docking()->GetPane("MessagesPane");
-    if (logs.IsOk() && logs.window)
-        ForEachWindow(logs.window, [](wxWindow* window) {
-            auto* text = dynamic_cast<wxTextCtrl*>(window);
-            if (!text || !text->IsMultiLine())
-                return;
-            text->SetFont(UiFont(Handle(text)));
-            // Rich text remembers the colours each line was written with.
-            text->SetStyle(0, text->GetLastPosition(), wxTextAttr(Current().text, Current().editor, UiFont(Handle(text))));
-        });
     Docking()->Update();
 }
 
@@ -1008,6 +998,8 @@ void Shell::Apply()
 
 void Shell::Remove()
 {
+    if (!Docking())
+        return;
     if (m_welcome && !m_welcome->IsBeingDeleted()) {
         m_welcome->Restore();
         m_welcome->Destroy();
@@ -1064,7 +1056,7 @@ void Shell::CaptionFollowsPage()
 
 void Shell::Keep()
 {
-    if (!Docking() || m_frame->IsBeingDeleted())
+    if (!Docking() || m_frame->IsBeingDeleted() || Manager::IsAppShuttingDown())
         return;
     UpdateWelcome();
     if (!m_bar)

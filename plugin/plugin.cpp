@@ -59,7 +59,19 @@ private:
     wxMenu* m_themeMenu = nullptr;
 };
 
-namespace { PluginRegistrant<ReforgedPlugin> registrant("UIReforged"); }
+namespace {
+
+PluginRegistrant<ReforgedPlugin> registrant("UIReforged");
+
+/// Keeps this library in memory until the program ends, whoever frees it.
+HMODULE StayLoaded()
+{
+    HMODULE module = nullptr;
+    GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_PIN, reinterpret_cast<LPCWSTR>(&registrant), &module);
+    return module;
+}
+
+} // namespace
 
 void ReforgedPlugin::OnAttach()
 {
@@ -292,12 +304,16 @@ void ReforgedPlugin::OnRelease(bool)
         frame->Unbind(wxEVT_MENU, &ReforgedPlugin::OnMenu, this);
     }
     OnPickTheme({});
+    if (Manager::IsAppShuttingDown()) {
+        // The docking system is already gone and the window is hidden. Only the user's own colours
+        // matter now; the rest goes down with the program, so its code must stay loaded until then.
+        m_editors->Restore();
+        StayLoaded();
+        return;
+    }
     m_editors->Restore();
     if (m_started && frame) {
-        const bool tidied = Manager::Get()->GetConfigManager("reforged")->ReadBool("/tidied", false);
         m_shell->Remove();
-        if (Manager::IsAppShuttingDown())   // keep the toolbars tidy for next time
-            Manager::Get()->GetConfigManager("reforged")->Write("/tidied", tidied);
         // Nothing of ours may outlive this library.
         if (wxAuiManager* docking = wxAuiManager::GetManager(frame))
             docking->SetArtProvider(new wxAuiDefaultDockArt);
@@ -317,8 +333,7 @@ void ReforgedPlugin::OnRelease(bool)
     }
     RemoveHooks();
     DetachAll();
-    if (!Manager::IsAppShuttingDown())
-        UndressLogs();
+    UndressLogs();
     m_started = false;
     wxArtProvider::Delete(m_art);
     m_art = nullptr;
@@ -326,7 +341,7 @@ void ReforgedPlugin::OnRelease(bool)
     m_shell.reset();
     m_editors.reset();
     m_themeMenu = nullptr;
-    if (frame && !Manager::IsAppShuttingDown()) {
+    if (frame) {
         SendMessageW(static_cast<HWND>(frame->GetHandle()), WM_SYSCOLORCHANGE, 0, 0);
         frame->Refresh();
     }
@@ -342,10 +357,8 @@ ReforgedPlugin::~ReforgedPlugin()
 {
     if (Manager::IsAppShuttingDown())
         return;
-    HMODULE module = nullptr;
+    const HMODULE module = StayLoaded();
     wchar_t path[MAX_PATH], folder[MAX_PATH], parked[MAX_PATH];
-    if (!GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_PIN, reinterpret_cast<LPCWSTR>(&registrant), &module))
-        return;
     if (!GetModuleFileNameW(module, path, MAX_PATH) || !GetTempPathW(MAX_PATH, folder) || !GetTempFileNameW(folder, L"uir", 0, parked))
         return;
     DeleteFileW(parked);
