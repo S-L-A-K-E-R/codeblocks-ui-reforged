@@ -34,7 +34,9 @@ bool ParseTheme(const wxString& id, const wxString& source, Theme& theme)
             continue;
         wxString value;
         const wxString key = line.BeforeFirst('=', &value).Trim().Lower();
-        values[key] = value.Trim(false).Trim();
+        value.Trim(false).Replace("\t", " ");
+        const size_t comment = value.find(" #");   // colours start with #, comments follow a space
+        values[key] = value.Left(comment == wxString::npos ? value.length() : comment).Trim();
     }
 
     theme.id = id;
