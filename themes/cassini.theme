@@ -4,7 +4,7 @@ name    = Cassini
 author  = UI Reforged
 tagline = Sand rings, long evenings
 kind    = light
-order   = 8
+order   = 10
 
 [ui]
 chrome       = #ebe0cd

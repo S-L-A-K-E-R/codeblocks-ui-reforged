@@ -9,6 +9,8 @@ It looks for Code::Blocks in the registry, among running programs and in the usu
 | Plugin | `%APPDATA%\CodeBlocks\share\codeblocks\plugins` | `share\CodeBlocks\plugins` in the Code::Blocks folder |
 | Administrator rights | No | Yes |
 
+An update keeps the theme you have, unless you click another one.
+
 Your settings are copied to `default.conf.before-reforged` first, next to the original in `%APPDATA%\CodeBlocks`.
 
 ## Command line

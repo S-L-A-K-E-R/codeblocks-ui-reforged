@@ -1,0 +1,36 @@
+# Cyanotype - a community theme for UI Reforged.
+[theme]
+name    = Cyanotype
+author  = UI Reforged
+tagline = Blueprint paper, white lines
+kind    = dark
+
+[ui]
+chrome       = #0c2f57
+panel        = #10386a
+editor       = #134076
+raised       = #21538d
+line         = #2f649f
+text         = #edf4fb
+muted        = #a9c3de
+accent       = #ffd166
+on_accent    = #10243c
+selection    = #2b6bb0
+
+[signals]
+red          = #ff9d8f
+green        = #8fe0b0
+yellow       = #ffd166
+blue         = #9fd0ff
+
+[syntax]
+comment      = #9bb8d6
+doc          = #a6cbc0
+keyword      = #ffd166
+type         = #8fe3ea
+string       = #ffffff
+character    = #d9eaf7
+number       = #ffb59c
+preprocessor = #f5b8dc
+operator     = #dbe8f5
+function     = #b9dcff

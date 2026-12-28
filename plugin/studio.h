@@ -1,4 +1,4 @@
-// Theme studio: themes, accent, shape and layout, all applied while you look.
+// Theme studio: choose, edit, import and share themes, and shape the rest of the look.
 #pragma once
 #include <functional>
 

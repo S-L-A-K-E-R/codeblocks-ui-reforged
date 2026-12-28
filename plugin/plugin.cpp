@@ -40,10 +40,12 @@ private:
     void Start();
     void ApplyLook();
     void PickTheme(const wxString& id);
+    void FillThemeMenu();
     void OpenStudio();
     void OpenPalette();
     void OpenThemeMenu(const wxPoint& corner);
     void OnEditor(CodeBlocksEvent& event);
+    void OnSaved(CodeBlocksEvent& event);
     void OnIdle(wxIdleEvent& event);
     void OnShow(wxShowEvent& event);
     void OnClose(wxCloseEvent& event);
@@ -60,6 +62,7 @@ private:
     bool m_started = false, m_resting = false, m_closing = false;
     const int m_idPalette = wxNewId(), m_idStudio = wxNewId();
     wxMenu* m_themeMenu = nullptr;
+    wxString m_menuState;
 };
 
 namespace {
@@ -88,8 +91,8 @@ void ReforgedPlugin::OnAttach()
     }
     wxFile().Create(StartMarker(), true);
 
-    Library::Get().Load();
     CurrentLook().Load();
+    Library::Get().Load();
     // The installer leaves the theme picked there for us.
     const wxString chosen = Library::Get().UserFolder() + "\\first-theme";
     wxFFile file;
@@ -118,6 +121,7 @@ void ReforgedPlugin::OnAttach()
     using Sink = cbEventFunctor<ReforgedPlugin, CodeBlocksEvent>;
     for (const wxEventType type : {cbEVT_EDITOR_OPEN, cbEVT_EDITOR_ACTIVATED, cbEVT_EDITOR_SPLIT})
         manager->RegisterEventSink(type, new Sink(this, &ReforgedPlugin::OnEditor));
+    manager->RegisterEventSink(cbEVT_EDITOR_SAVE, new Sink(this, &ReforgedPlugin::OnSaved));
     manager->RegisterEventSink(cbEVT_SETTINGS_CHANGED, new Sink(this, &ReforgedPlugin::OnSettings));
     if (Manager::IsAppStartedUp()) {
         manager->GetAppFrame()->CallAfter([this] { Start(); });
@@ -159,6 +163,25 @@ void ReforgedPlugin::Start()
     Manager::Get()->GetAppFrame()->CallAfter([this] { wxRemoveFile(StartMarker()); });
 }
 
+/// The studio adds and removes themes while the menu exists.
+void ReforgedPlugin::FillThemeMenu()
+{
+    const auto& themes = Library::Get().Themes();
+    wxString state;
+    for (const Theme& theme : themes)
+        state << theme.id << '=' << theme.name << '\n';
+    if (state != m_menuState) {
+        m_menuState = state;
+        while (m_themeMenu->GetMenuItemCount() > 2)   // all but the separator and the studio
+            m_themeMenu->Destroy(m_themeMenu->FindItemByPosition(0));
+        for (size_t i = 0; i < themes.size(); ++i)
+            m_themeMenu->InsertRadioItem(i, ThemeId(themes[i]), wxControl::EscapeMnemonics(themes[i].name), themes[i].tagline);
+    }
+    for (const Theme& theme : themes)
+        if (wxMenuItem* item = m_themeMenu->FindItem(ThemeId(theme)))
+            item->Check(theme.id == Current().id);
+}
+
 void ReforgedPlugin::PickTheme(const wxString& id)
 {
     Look& look = CurrentLook();
@@ -194,12 +217,8 @@ void ReforgedPlugin::ApplyLook()
     RestyleAll();
     m_shell->Apply();
     m_shell->RefreshBars();
-    if (m_themeMenu) {
-        const auto& themes = Library::Get().Themes();
-        for (size_t i = 0; i < themes.size(); ++i)
-            if (wxMenuItem* item = m_themeMenu->FindItem(ThemeId(themes[i])))
-                item->Check(themes[i].id == Current().id);
-    }
+    if (m_themeMenu)
+        FillThemeMenu();
 }
 
 void ReforgedPlugin::OnEditor(CodeBlocksEvent& event)
@@ -210,6 +229,29 @@ void ReforgedPlugin::OnEditor(CodeBlocksEvent& event)
     EditorBase* editor = event.GetEditor();
     if (editor && editor->IsBuiltinEditor())
         m_editors->Style(static_cast<cbEditor*>(editor));
+}
+
+/// Whoever edits a theme as text sees it with every save.
+void ReforgedPlugin::OnSaved(CodeBlocksEvent& event)
+{
+    event.Skip();
+    EditorBase* editor = event.GetEditor();
+    if (!m_started || !editor)
+        return;
+    const wxFileName file(editor->GetFilename());
+    if (file.GetExt().Lower() != "theme" || !file.GetFullPath().Lower().StartsWith(Library::Get().UserFolder().Lower()))
+        return;
+    wxFFile stream;
+    wxString text;
+    Theme theme;
+    if (!stream.Open(file.GetFullPath()) || !stream.ReadAll(&text) || !Library::Parse(file.GetName(), text, theme)) {
+        Manager::Get()->GetLogManager()->LogWarning("UI Reforged: " + file.GetFullName() + " is missing a colour, or one is mistyped; the window stays as it is.");
+        return;
+    }
+    Manager::Get()->GetAppFrame()->CallAfter([this] {
+        Library::Get().Load();
+        ApplyLook();
+    });
 }
 
 void ReforgedPlugin::OnShow(wxShowEvent& event)
@@ -285,13 +327,10 @@ void ReforgedPlugin::BuildMenu(wxMenuBar* menuBar)
         return;
     wxMenu* menu = menuBar->GetMenu(view);
     m_themeMenu = new wxMenu;
-    const auto& themes = Library::Get().Themes();
-    for (size_t i = 0; i < themes.size(); ++i) {
-        const int id = ThemeId(themes[i]);
-        m_themeMenu->AppendRadioItem(id, themes[i].name, themes[i].tagline)->Check(themes[i].id == Current().id);
-    }
+    m_menuState.clear();
     m_themeMenu->AppendSeparator();
-    m_themeMenu->Append(m_idStudio, "Theme studio...\tCtrl+Shift+T", "Choose a theme, accent and layout");
+    m_themeMenu->Append(m_idStudio, "Theme studio...\tCtrl+Shift+T", "Choose, edit and share themes");
+    FillThemeMenu();
     menu->Insert(0, m_idPalette, "Command palette\tCtrl+Shift+P", "Search every command and file");
     menu->Insert(1, wxID_ANY, "Theme", m_themeMenu);
     menu->InsertSeparator(2);

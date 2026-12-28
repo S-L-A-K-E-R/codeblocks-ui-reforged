@@ -1,0 +1,37 @@
+# Cinder - part of UI Reforged for Code::Blocks. Copy this file, rename it, change the colours: done.
+[theme]
+name    = Cinder
+author  = UI Reforged
+tagline = Cool dark gray, clear blue
+kind    = dark
+order   = 1
+
+[ui]
+chrome       = #1a1d22
+panel        = #1f2329
+editor       = #24282f
+raised       = #323841
+line         = #3a414b
+text         = #d6dce4
+muted        = #939dab
+accent       = #5ba3f5
+on_accent    = #0c1420
+selection    = #2f4a6b
+
+[signals]
+red          = #f0776f
+green        = #63c174
+yellow       = #dcab4c
+blue         = #6cb0fa
+
+[syntax]
+comment      = #8993a0
+doc          = #9aa5a0
+keyword      = #f58a86
+type         = #f2b06e
+string       = #a6d0f7
+character    = #c3dcf5
+number       = #82bbfb
+preprocessor = #f0a0b4
+operator     = #c3cad3
+function     = #c9a6f5

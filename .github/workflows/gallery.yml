@@ -1,0 +1,30 @@
+name: Gallery
+
+# Gathers community/*.theme into one file on the "gallery" branch, where the theme studio reads it.
+on:
+  push:
+    branches: [main]
+    paths: ['community/**', 'themes/**', 'tools/check_themes.py', '.github/workflows/gallery.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: gallery
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check and gather the themes
+        run: python3 tools/check_themes.py "$RUNNER_TEMP/themes.txt"
+      - name: Publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --orphan gallery
+          cp "$RUNNER_TEMP/themes.txt" themes.txt
+          git add themes.txt
+          git commit -m "Gallery from ${GITHUB_SHA::12}"
+          git push --force origin gallery

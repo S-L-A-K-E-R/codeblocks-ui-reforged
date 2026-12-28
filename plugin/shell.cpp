@@ -654,7 +654,8 @@ private:
             canvas.Icon(item.icon, cell, size, ink, item.active || hot ? t.ChromeAccent() : ink);
             if (item.active) {
                 const int bar = std::max(2, Dip(window, 3)), inset = Dip(window, 10);
-                canvas.Box(RECT{0, cell.top + inset, bar, cell.bottom - inset}, CurrentLook().corners == Look::Sharp ? 0 : 1.5, t.ChromeAccent());
+                const int left = CurrentLook().rail == Look::Right ? area.width - bar : 0;
+                canvas.Box(RECT{left, cell.top + inset, left + bar, cell.bottom - inset}, CurrentLook().corners == Look::Sharp ? 0 : 1.5, t.ChromeAccent());
             }
         }
     }
@@ -950,7 +951,7 @@ void Shell::UpdateArt()
         book->SetArtProvider(new TabArt(book == editors ? TabArt::Editors : TabArt::Panels));
         const bool hidden = book == editors && Manager::Get()->GetConfigManager("app")->ReadBool("/environment/hide_editor_tabs", false);
         // The rail already switches between the side panels.
-        book->SetTabCtrlHeight(hidden || (shell && m_rail && book == SideBook()) ? 0 : -1);
+        book->SetTabCtrlHeight(hidden || (shell && m_rail && CurrentLook().rail != Look::Hidden && book == SideBook()) ? 0 : -1);
         book->SetNormalFont(UiFont(Handle(book)));
         book->SetSelectedFont(UiFont(Handle(book)));
         book->SetMeasuringFont(UiFont(Handle(book)));
@@ -984,7 +985,7 @@ void Shell::AddBars()
 {
     Docking()->AddPane(m_bar, wxAuiPaneInfo().Name("ReforgedTopBar").Top().Layer(10).Row(0).CaptionVisible(false).PaneBorder(false)
                                   .DockFixed().Floatable(false).Movable(false).Gripper(false));
-    Docking()->AddPane(m_rail, wxAuiPaneInfo().Name("ReforgedRail").Left().Layer(9).Row(0).CaptionVisible(false).PaneBorder(false)
+    Docking()->AddPane(m_rail, wxAuiPaneInfo().Name("ReforgedRail").Direction(CurrentLook().rail == Look::Right ? wxAUI_DOCK_RIGHT : wxAUI_DOCK_LEFT).Layer(9).Row(0).CaptionVisible(false).PaneBorder(false)
                                    .DockFixed().Floatable(false).Movable(false).Gripper(false));
 }
 
@@ -1003,7 +1004,8 @@ void Shell::Apply()
     if (m_bar) {
         m_bar->UpdateFrame();
         Docking()->GetPane(m_bar).MinSize(-1, m_bar->Height()).MaxSize(-1, m_bar->Height()).BestSize(100, m_bar->Height());
-        Docking()->GetPane(m_rail).MinSize(m_rail->Width(), -1).MaxSize(m_rail->Width(), -1).BestSize(m_rail->Width(), 100);
+        Docking()->GetPane(m_rail).MinSize(m_rail->Width(), -1).MaxSize(m_rail->Width(), -1).BestSize(m_rail->Width(), 100)
+            .Direction(CurrentLook().rail == Look::Right ? wxAUI_DOCK_RIGHT : wxAUI_DOCK_LEFT).Show(CurrentLook().rail != Look::Hidden);
     }
     UpdateArt();
     UpdateWelcome();
@@ -1114,7 +1116,7 @@ void Shell::Keep()
     bool changed = false;
     for (wxWindow* window : {static_cast<wxWindow*>(m_bar), static_cast<wxWindow*>(m_rail)}) {
         wxAuiPaneInfo& pane = Docking()->GetPane(window);
-        if (pane.IsOk() && !pane.IsShown() && !m_frame->IsFullScreen()) {
+        if (pane.IsOk() && !pane.IsShown() && !m_frame->IsFullScreen() && (window == m_bar || CurrentLook().rail != Look::Hidden)) {
             pane.Show();
             changed = true;
         }

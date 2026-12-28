@@ -4,7 +4,7 @@ name    = Cobalt
 author  = UI Reforged
 tagline = Deep blue, warm strings
 kind    = dark
-order   = 1
+order   = 3
 
 [ui]
 chrome       = #16213a

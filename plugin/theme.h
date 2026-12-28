@@ -11,6 +11,7 @@ namespace reforged {
 /// One theme, exactly as written in a .theme file.
 struct Theme {
     wxString id, name, author, tagline;
+    wxString path;   ///< File in the user's own folder; empty for the shipped themes.
     bool dark = true;
     int order = 1000;
     // Surfaces, from the window chrome inwards.
@@ -26,10 +27,31 @@ struct Theme {
     wxColour ChromeAccent() const;  ///< Accent, or text when the accent would vanish on the chrome.
 };
 
+/// The colours of a theme by name, in the order of the file.
+struct Field {
+    const char* key;
+    const char* label;
+    const char* group;
+    wxColour Theme::*colour;
+};
+const std::vector<Field>& Fields();
+
+/// Where a colour has to be readable, and how well.
+struct Demand {
+    wxColour Theme::*paper = nullptr;
+    const char* where = "";
+    double ratio = 0;
+};
+Demand DemandFor(const Field& field);
+
+/// Works out all other colours from the background of the code and the accent.
+void Derive(Theme& theme);
+
 /// Everything about the look that is independent of the theme.
 struct Look {
     enum Corners { Sharp = 0, Soft = 1, Round = 2 };
-    wxString theme = "cobalt";
+    enum Rail { Left = 0, Right = 1, Hidden = 2 };
+    wxString theme = "cinder";
     wxString accent;            ///< Empty: use the theme's own accent.
     int corners = Soft;
     bool compact = false;
@@ -37,6 +59,12 @@ struct Look {
     bool titleBar = true;       ///< Merge the window title bar into the top bar.
     bool editorColours = true;  ///< Colour source code from the theme.
     bool scrollBars = true;     ///< Slim themed scroll bars.
+    wxString font;              ///< Interface font; empty: the one Windows uses.
+    int textSize = 100;         ///< Interface text, in percent.
+    int iconWeight = 1;         ///< Icon lines: 0 fine, 1 regular, 2 bold.
+    bool plainIcons = false;    ///< One ink instead of two.
+    bool ownIcons = true;       ///< Use the icons in the user's folder.
+    int rail = Left;            ///< Side of the activity rail.
 
     void Load();
     void Save() const;
@@ -53,13 +81,32 @@ class Library {
 public:
     static Library& Get();
     void Load();
+    /// Reads one theme; false if a colour is missing or mistyped.
+    static bool Parse(const wxString& id, const wxString& source, Theme& theme);
+    /// The text of a .theme file.
+    static wxString Source(const Theme& theme);
+    /// Adds or replaces a theme for now, without touching any file.
+    void Put(const Theme& theme);
+    /// Writes a theme to its file, or to a new one in the user's folder, and loads it.
+    bool Save(Theme& theme);
+    /// Takes in a .theme file, or a .zip with themes, icons and settings.
+    struct Import { std::vector<wxString> themes; int icons = 0; bool look = false; wxString error; };
+    Import Take(const wxString& path);
+    Import TakeText(const wxString& source, const wxString& name);
+    /// Writes the theme alone (.theme) or with the user's icons and settings (.zip).
+    bool Export(const Theme& theme, const wxString& path) const;
+    /// Moves the user's own theme file to the recycle bin.
+    bool Remove(const wxString& id);
     const std::vector<Theme>& Themes() const { return m_themes; }
     const Theme* Find(const wxString& id) const;
     /// SVG source of an icon, or nullptr.
     const std::string* Icon(const std::string& name) const;
     wxString UserFolder() const;   ///< Where people drop their own .theme and .svg files.
 private:
-    void AddFile(const wxString& name, const std::string& content);
+    void AddFile(const wxString& name, const std::string& content, bool own);
+    void Sort();
+    wxString FreeId(const wxString& name) const;
+    std::vector<std::string> m_ownIcons;
     std::vector<Theme> m_themes;
     std::map<std::string, std::string> m_icons;
 };

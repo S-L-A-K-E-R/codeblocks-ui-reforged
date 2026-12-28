@@ -6,13 +6,19 @@ EXPORTS
     _Z12wxFileExistsRK8wxString
     _Z12wxMessageBoxRK8wxStringS1_lP8wxWindowii
     _Z12wxRemoveFileRK8wxString
-    _Z13wxGetUserNamev
     _Z16wxStripMenuCodesRK8wxStringi
     _Z19wxFindWinFromHandleP6HWND__
     _Z19wxGetTopLevelParentP12wxWindowBase
     _Z19wxGet_wxConvLibcPtrv
+    _Z19wxGet_wxConvUTF8Ptrv
+    _Z20wxGetLocalTimeMillisv
     _Z20wxGet_wxConvLocalPtrv
+    _Z22wxGetClientDisplayRectv
+    _Z22wxLaunchDefaultBrowserRK8wxStringi
+    _Z26wxLaunchDefaultApplicationRK8wxStringi
     _Z7wxNewIdv
+    _ZN10wxDateTime3SetERK2tm
+    _ZN10wxDateTime8GetTmNowEP2tm
     _ZN10wxFileName5MkdirERK8wxStringii
     _ZN10wxFileName6AssignERK8wxString12wxPathFormat
     _ZN10wxListBase4InitE9wxKeyType
@@ -20,6 +26,7 @@ EXPORTS
     _ZN10wxListCtrl7ArrangeEi
     _ZN10wxMenuBase4InitEl
     _ZN10wxMenuBase6InsertEyP10wxMenuItem
+    _ZN10wxMenuBase7DestroyEP10wxMenuItem
     _ZN10wxMenuBaseD2Ev
     _ZN10wxNodeBaseC2EP10wxListBasePS_S2_PvRK9wxListKey
     _ZN10wxStockGDI9GetColourENS_4ItemE
@@ -38,12 +45,20 @@ EXPORTS
     _ZN12wxAuiManager7GetPaneEP8wxWindow
     _ZN12wxAuiManager7GetPaneERK8wxString
     _ZN12wxColourBase10FromStringERK8wxString
+    _ZN12wxDataObject15GetBufferOffsetERK12wxDataFormat
+    _ZN12wxDataObject15SetSizeInBufferEPvyRK12wxDataFormat
+    _ZN12wxDataObject17GetSizeFromBufferEPKvPyRK12wxDataFormat
+    _ZN12wxDataObjectC2Ev
+    _ZN12wxDataObjectD2Ev
     _ZN12wxDialogBase11IsEscapeKeyERK10wxKeyEvent
     _ZN12wxDialogBase15ShowWindowModalEv
     _ZN12wxDialogBase18DoLayoutAdaptationEv
     _ZN12wxDialogBase21CanDoLayoutAdaptationEv
     _ZN12wxDialogBase26SendWindowModalDialogEventEi
     _ZN12wxDialogBaseC2Ev
+    _ZN12wxDropTarget6OnDropEii
+    _ZN12wxDropTarget7GetDataEv
+    _ZN12wxDropTargetD2Ev
     _ZN12wxEvtHandler10QueueEventEP7wxEvent
     _ZN12wxEvtHandler12ProcessEventER7wxEvent
     _ZN12wxEvtHandler15DoSetClientDataEPv
@@ -57,14 +72,19 @@ EXPORTS
     _ZN12wxEvtHandler9TryBeforeER7wxEvent
     _ZN12wxEvtHandlerC2Ev
     _ZN12wxEvtHandlerD2Ev
+    _ZN12wxFileDialog9ShowModalEv
+    _ZN12wxFileDialogC1EP8wxWindowRK8wxStringS4_S4_S4_lRK7wxPointRK6wxSizeS4_
+    _ZN12wxFileDialogD1Ev
     _ZN12wxWindowBase10GetCaptureEv
     _ZN12wxWindowBase10InitDialogEv
     _ZN12wxWindowBase10SetMaxSizeERK6wxSize
     _ZN12wxWindowBase10SetMinSizeERK6wxSize
     _ZN12wxWindowBase11RemoveChildEPS_
+    _ZN12wxWindowBase12CaptureMouseEv
     _ZN12wxWindowBase12DoNavigateInEi
     _ZN12wxWindowBase12LayoutPhase1EPi
     _ZN12wxWindowBase12LayoutPhase2EPi
+    _ZN12wxWindowBase12ReleaseMouseEv
     _ZN12wxWindowBase12SetValidatorERK11wxValidator
     _ZN12wxWindowBase13SendSizeEventEi
     _ZN12wxWindowBase14DoSetSizeHintsEiiiiii
@@ -116,6 +136,10 @@ EXPORTS
     _ZN12wxWindowBaseD2Ev
     _ZN13wxArrayString3AddERK8wxStringy
     _ZN13wxArrayString4InitEb
+    _ZN13wxArrayString4SortEb
+    _ZN13wxArrayString6InsertERK8wxStringyy
+    _ZN13wxArrayString8RemoveAtEyy
+    _ZN13wxArrayStringC1ERKS_
     _ZN13wxArrayStringD1Ev
     _ZN13wxArtProvider13DoGetSizeHintERK8wxString
     _ZN13wxArtProvider4PushEPS_
@@ -126,6 +150,7 @@ EXPORTS
     _ZN13wxAuiNotebook14SetArtProviderEP11wxAuiTabArt
     _ZN13wxAuiNotebook15SetSelectedFontERK6wxFont
     _ZN13wxAuiNotebook16SetMeasuringFontERK6wxFont
+    _ZN13wxControlBase15EscapeMnemonicsERK8wxString
     _ZN13wxXmlResource10DoGetXRCIDEPKci
     _ZN14wxAuiMSWTabArtC1Ev
     _ZN14wxBitmapBundle7FromSVGEPKcRK6wxSize
@@ -138,9 +163,15 @@ EXPORTS
     _ZN14wxFormatString7AsWCharEv
     _ZN14wxMenuItemBase12GetLabelTextERK8wxString
     _ZN14wxMenuItemBase3NewEP6wxMenuiRK8wxStringS4_10wxItemKindS1_
+    _ZN14wxOutputStream8WriteAllEPKvy
     _ZN14wxTranslations21GetUntranslatedStringERK8wxString
     _ZN14wxTranslations3GetEv
+    _ZN15wxClipboardBase3GetEv
     _ZN15wxSystemOptions9SetOptionERK8wxStringi
+    _ZN16wxAppConsoleBase14ms_appInstanceE DATA
+    _ZN16wxFileDropTarget6OnDataEii12wxDragResult
+    _ZN16wxFileDropTargetC2Ev
+    _ZN16wxFontEnumerator12GetFacenamesE14wxFontEncodingb
     _ZN16wxFontEnumerator15IsValidFacenameERK8wxString
     _ZN16wxNonOwnedWindow12DoClearShapeEv
     _ZN16wxNonOwnedWindow14DoSetPathShapeERK14wxGraphicsPath
@@ -154,6 +185,10 @@ EXPORTS
     _ZN17wxCriticalSection5LeaveEv
     _ZN17wxStringTokenizer12GetNextTokenEv
     _ZN17wxStringTokenizerC1ERK8wxStringS2_21wxStringTokenizerMode
+    _ZN17wxZipOutputStream12PutNextEntryERK8wxStringRK10wxDateTimex
+    _ZN17wxZipOutputStream5CloseEv
+    _ZN17wxZipOutputStreamC1ER14wxOutputStreamiR8wxMBConv
+    _ZN17wxZipOutputStreamD1Ev
     _ZN18wxAuiGenericTabArt12ShowDropDownEP8wxWindowRK22wxAuiNotebookPageArrayi
     _ZN18wxAuiGenericTabArt13SetNormalFontERK6wxFont
     _ZN18wxAuiGenericTabArt13SetSizingInfoERK6wxSizeyP8wxWindow
@@ -177,6 +212,8 @@ EXPORTS
     _ZN19wxAuiDefaultDockArt9SetMetricEii
     _ZN19wxAuiDefaultDockArtC1Ev
     _ZN19wxAuiDefaultDockArtC2Ev
+    _ZN19wxFFileOutputStreamC1ERK8wxStringS2_
+    _ZN19wxFFileOutputStreamD1Ev
     _ZN19wxTopLevelWindowMSW14SetTransparentEh
     _ZN19wxTopLevelWindowMSW14ShowFullScreenEbl
     _ZN19wxTopLevelWindowMSW17CanSetTransparentEv
@@ -198,6 +235,8 @@ EXPORTS
     _ZN19wxTopLevelWindowMSW8SetIconsERK12wxIconBundle
     _ZN19wxTopLevelWindowMSW8SetTitleERK8wxString
     _ZN19wxTopLevelWindowMSWD2Ev
+    _ZN20wxSingleChoiceDialog12SetSelectionEi
+    _ZN20wxSingleChoiceDialog6CreateEP8wxWindowRK8wxStringS4_RK13wxArrayStringPPvlRK7wxPoint
     _ZN20wxTopLevelWindowBase10SetMaxSizeERK6wxSize
     _ZN20wxTopLevelWindowBase10SetMinSizeERK6wxSize
     _ZN20wxTopLevelWindowBase14WXReservedTLW1EPv
@@ -228,6 +267,7 @@ EXPORTS
     _ZN7wxFFile5WriteERK8wxStringRK8wxMBConv
     _ZN7wxFFile7ReadAllEP8wxStringRK8wxMBConv
     _ZN7wxFFileC1ERK8wxStringS2_
+    _ZN7wxImage6CreateEiib
     _ZN7wxImage9InitAlphaEv
     _ZN7wxRegEx4InitEv
     _ZN7wxRegEx7CompileERK8wxStringi
@@ -259,6 +299,7 @@ EXPORTS
     _ZN8wxString4TrimEb
     _ZN8wxString4nposE DATA
     _ZN8wxString7ReplaceERKS_S1_b
+    _ZN8wxString8TruncateEy
     _ZN8wxString9FromAsciiEPKc
     _ZN8wxString9MakeLowerEv
     _ZN8wxString9MakeUpperEv
@@ -336,10 +377,13 @@ EXPORTS
     _ZN8wxWindowD2Ev
     _ZN9wxPaintDCC1EP8wxWindow
     _ZN9wxPrivate18GetUntypedNullDataEv
+    _ZN9wxUniChar10FromHi8bitEc
     _ZNK10wxFileName11GetFullNameEv
     _ZNK10wxFileName11GetFullPathE12wxPathFormat
     _ZNK10wxFileName7GetPathEi12wxPathFormat
+    _ZNK10wxFontBaseeqERKS_
     _ZNK10wxListBase4FindERK9wxListKey
+    _ZNK10wxMenuBase18FindItemByPositionEy
     _ZNK10wxMenuBase8FindItemEiPP6wxMenu
     _ZNK10wxMenuItem9GetBitmapEb
     _ZNK11wxImageList13GetImageCountEv
@@ -352,6 +396,7 @@ EXPORTS
     _ZNK12wxEvtHandler15DoGetClientDataEv
     _ZNK12wxEvtHandler17DoGetClientObjectEv
     _ZNK12wxEvtHandler17GetEventHashTableEv
+    _ZNK12wxFileDialog8GetPathsER13wxArrayString
     _ZNK12wxWindowBase10IsTopLevelEv
     _ZNK12wxWindowBase11DoIsExposedEii
     _ZNK12wxWindowBase11DoIsExposedEiiii
@@ -376,10 +421,12 @@ EXPORTS
     _ZNK12wxWindowBase23GetClientSizeConstraintEPiS0_
     _ZNK12wxWindowBase27AdjustForParentClientOriginERiS0_i
     _ZNK12wxWindowBase32IsTransparentBackgroundSupportedEP8wxString
+    _ZNK12wxWindowBase7GetFontEv
     _ZNK12wxWindowBase8HasFocusEv
     _ZNK12wxWindowBase9CanScrollEi
     _ZNK12wxWindowBase9DoHitTestEii
     _ZNK12wxWindowBase9IsEnabledEv
+    _ZNK13wxArrayString5IndexERK8wxStringbb
     _ZNK13wxArtProvider12GetClassInfoEv
     _ZNK13wxAuiPaneInfo7IsValidEv
     _ZNK13wxMenuBarBase7GetMenuEy
@@ -392,6 +439,7 @@ EXPORTS
     _ZNK16wxNonOwnedWindow13IsThisEnabledEv
     _ZNK17wxStringTokenizer13HasMoreTokensEv
     _ZNK18wxFFileInputStream4IsOkEv
+    _ZNK19wxFFileOutputStream4IsOkEv
     _ZNK19wxTopLevelWindowMSW10IsIconizedEv
     _ZNK19wxTopLevelWindowMSW11IsMaximizedEv
     _ZNK19wxTopLevelWindowMSW11MSWGetStyleElPm
@@ -423,6 +471,7 @@ EXPORTS
     _ZNK8wxBitmap14ConvertToImageEv
     _ZNK8wxBitmap8HasAlphaEv
     _ZNK8wxDialog12GetClassInfoEv
+    _ZNK8wxMBConv14DoConvertMB2WCEPKcy
     _ZNK8wxObject12CloneRefDataEPK12wxRefCounter
     _ZNK8wxObject12GetClassInfoEv
     _ZNK8wxObject13CreateRefDataEv
@@ -438,6 +487,7 @@ EXPORTS
     _ZNK8wxString7compareEPKc
     _ZNK8wxString7compareERKS_
     _ZNK8wxString9AfterLastE9wxUniChar
+    _ZNK8wxString9CmpNoCaseERKS_
     _ZNK8wxWindow11MSWGetStyleElPm
     _ZNK8wxWindow12GetCharWidthEv
     _ZNK8wxWindow12GetClassInfoEv
@@ -477,16 +527,22 @@ EXPORTS
     _ZTV14wxHtmlLinkInfo DATA
     _ZTV14wxMenuItemList DATA
     _ZTV15wxUpdateUIEvent DATA
+    _ZTV16wxFileDropTarget DATA
+    _ZTV16wxTextDataObject DATA
     _ZTV16wxTopLevelWindow DATA
+    _ZTV17wxAnyChoiceDialog DATA
     _ZTV17wxStringTokenizer DATA
     _ZTV18wxAuiGenericTabArt DATA
+    _ZTV18wxDataObjectSimple DATA
     _ZTV19wxAuiDefaultDockArt DATA
+    _ZTV20wxSingleChoiceDialog DATA
     _ZTV20wxwxMenuItemListNode DATA
     _ZTV4wxDC DATA
     _ZTV5wxPen DATA
     _ZTV6wxFont DATA
     _ZTV6wxMenu DATA
     _ZTV7wxBrush DATA
+    _ZTV7wxImage DATA
     _ZTV7wxTimer DATA
     _ZTV8wxBitmap DATA
     _ZTV8wxColour DATA
@@ -500,6 +556,7 @@ EXPORTS
     _ZplRK8wxStringS1_
     wxConvLibcPtr DATA
     wxConvLocalPtr DATA
+    wxConvUTF8Ptr DATA
     wxDefaultPosition DATA
     wxDefaultSize DATA
     wxDefaultValidator DATA
@@ -517,6 +574,7 @@ EXPORTS
     wxEVT_MENU DATA
     wxEVT_MOTION DATA
     wxEVT_MOUSEWHEEL DATA
+    wxEVT_MOUSE_CAPTURE_LOST DATA
     wxEVT_PAINT DATA
     wxEVT_SCROLLWIN_THUMBRELEASE DATA
     wxEVT_SCROLLWIN_THUMBTRACK DATA
@@ -526,6 +584,7 @@ EXPORTS
     wxEVT_TIMER DATA
     wxEVT_UPDATE_UI DATA
     wxEmptyString DATA
+    wxFileDialogNameStr DATA
     wxNullBitmap DATA
     wxNullColour DATA
     wxNullCursor DATA

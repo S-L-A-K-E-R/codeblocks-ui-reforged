@@ -1,0 +1,36 @@
+# Coral - a community theme for UI Reforged.
+[theme]
+name    = Coral
+author  = UI Reforged
+tagline = Pale sand, coral ink
+kind    = light
+
+[ui]
+chrome       = #fbeee9
+panel        = #fdf6f3
+editor       = #fffcfb
+raised       = #f5e1da
+line         = #eccfc5
+text         = #3b2622
+muted        = #7a5b54
+accent       = #c2452f
+on_accent    = #ffffff
+selection    = #ffd6ca
+
+[signals]
+red          = #b8322a
+green        = #3b7a35
+yellow       = #8a6100
+blue         = #2f66a0
+
+[syntax]
+comment      = #84665f
+doc          = #6b7355
+keyword      = #b83a26
+type         = #1b6f7f
+string       = #8a5200
+character    = #95551a
+number       = #86429a
+preprocessor = #a03c6c
+operator     = #5c423d
+function     = #2b5fa8

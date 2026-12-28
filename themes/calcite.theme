@@ -4,7 +4,7 @@ name    = Calcite
 author  = UI Reforged
 tagline = Quiet, neutral, all day
 kind    = light
-order   = 7
+order   = 9
 
 [ui]
 chrome       = #eceef2
@@ -14,9 +14,9 @@ raised       = #e1e5eb
 line         = #d3d8e0
 text         = #20262f
 muted        = #616b7a
-accent       = #2f6bd8
+accent       = #3d4450
 on_accent    = #ffffff
-selection    = #cfe0fc
+selection    = #d9dde4
 
 [signals]
 red          = #cc3340

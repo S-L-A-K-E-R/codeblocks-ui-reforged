@@ -6,9 +6,9 @@
 
 **A modern look for all of Code::Blocks, not just the editor.**
 
-[Download](https://github.com/S-L-A-K-E-R/codeblocks-ui-reforged/releases/latest) · [Make a theme](docs/themes.md) · [Build it](docs/building.md)
+[Download](https://github.com/S-L-A-K-E-R/codeblocks-ui-reforged/releases/latest) · [Make a theme](docs/themes.md) · [Community themes](community/README.md) · [Build it](docs/building.md)
 
-<img src="docs/media/themes.webp" width="900" alt="The same project in Code::Blocks, cycling through the eight themes">
+<img src="docs/media/themes.webp" width="900" alt="The same project in Code::Blocks, cycling through the ten themes">
 
 </div>
 
@@ -16,7 +16,7 @@ Themes for Code::Blocks usually stop at the source code. UI Reforged covers the 
 
 | Before | After |
 | --- | --- |
-| <img src="docs/media/before.webp" alt="Code::Blocks 25.03 as it comes"> | <img src="docs/media/after.webp" alt="The same window with UI Reforged and the Cobalt theme"> |
+| <img src="docs/media/before.webp" alt="Code::Blocks 25.03 as it comes"> | <img src="docs/media/after.webp" alt="The same window with UI Reforged and the Cinder theme"> |
 
 ## Install
 
@@ -38,9 +38,17 @@ Download `UIReforged.cbplugin`, open **Plugins > Manage plugins > Install new**,
 
 ## What you get
 
-**Theme studio.** `Ctrl+Shift+T` opens it. Themes, accent colour, corners and spacing all change while you look.
+**Theme studio.** `Ctrl+Shift+T` opens it. Choose a theme, then make it yours: accent, corners, spacing, font, text size, icon style, and where the side rail goes.
 
-<img src="docs/media/theme-studio.webp" width="900" alt="Switching themes and corners in the theme studio">
+<img src="docs/media/theme-studio.webp" width="900" alt="Switching themes and appearance in the theme studio">
+
+**Colour editor.** Change any of the 24 colours and watch the whole window follow. Or set just two and let it work out the rest. It points out text that would be hard to read.
+
+<img src="docs/media/colour-editor.webp" width="900" alt="Making a new theme in the colour editor">
+
+**Community gallery.** Try on themes that other people made, keep the ones you like, and share yours without leaving the studio.
+
+<img src="docs/media/community.webp" width="900" alt="Trying on themes from the community gallery">
 
 **Command palette.** `Ctrl+Shift+P` finds any menu command, any file of the open projects and any theme.
 
@@ -52,19 +60,20 @@ Download `UIReforged.cbplugin`, open **Plugins > Manage plugins > Install new**,
 
 **84 new icons**, drawn for this project, that follow the theme.
 
-**Your choice, piece by piece.** Prefer the classic toolbars, your own syntax colours or the normal scroll bars? Each has a switch in the theme studio.
+**Your choice, piece by piece.** Prefer the classic toolbars, your own syntax colours or the normal scroll bars? Each has a switch in the studio.
 
 ## Themes
 
 | Dark | | Light | |
 | --- | --- | --- | --- |
-| **Cobalt** | Deep blue, warm strings | **Citron** | Fresh zest on white |
+| **Cinder** | Cool dark gray, clear blue | **Cloud** | Clean white, cool gray |
 | **Carbon** | Neutral graphite, copper light | **Calcite** | Quiet, neutral, all day |
+| **Cobalt** | Deep blue, warm strings | **Citron** | Fresh zest on white |
 | **Cherenkov** | Reactor-pool teal | **Cassini** | Sand rings, long evenings |
 | **Cinnabar** | Ink, paper and one loud red | | |
 | **Chlorophyll** | Forest floor at dusk | | |
 
-A theme is one small text file. Press **Make my own theme** in the studio to start from the current one, or read the [theme guide](docs/themes.md).
+The gallery adds five more to start with: Comet, Cocoa, Coral, Cyanotype and the high-contrast Contrast. [Add yours](community/README.md), no programming needed.
 
 ## Remove it
 
@@ -72,9 +81,15 @@ Run the installer again and choose **Remove**, or use the Windows app list. Your
 
 ## Status
 
-This is version 0.1. It was developed and tested with Code::Blocks 25.03 built from its official source, running under Wine; every picture here was recorded there. It has not yet been tried widely on real Windows machines, so [reports](https://github.com/S-L-A-K-E-R/codeblocks-ui-reforged/issues) with your Windows version and a screenshot are very welcome.
+This is version 0.2. It was developed and tested with Code::Blocks 25.03 built from its official source, running under Wine; every picture here was recorded there. It has not yet been tried widely on real Windows machines, so [reports](https://github.com/S-L-A-K-E-R/codeblocks-ui-reforged/issues) with your Windows version and a screenshot are very welcome.
 
 If Code::Blocks doesn't finish starting, the plugin stays off the next time, so you can always get back in.
+
+The gallery is only fetched when you open the **Community** tab. Nothing else goes online, and nothing is sent.
+
+## Contribute
+
+Themes, screenshots of things that look wrong, and code are all welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 

@@ -1,16 +1,29 @@
 # Make a theme
 
-A theme is a text file with 24 colours. Everything else, from hover states to scroll bars, is worked out from them.
+Press `Ctrl+Shift+T` to open the theme studio, pick the theme closest to what you want, then press **Edit colours**.
 
-## Start from an existing one
+<img src="media/colour-editor.webp" width="900" alt="Changing the accent and the background in the colour editor">
 
-1. Open the theme studio with `Ctrl+Shift+T` and pick the theme closest to what you want.
-2. Press **Make my own theme**. A copy opens in the editor.
-3. Change the colours, save, and press **Reload themes** in the studio.
+- Click a part on the left and choose its colour on the right. The whole window follows.
+- **Fill in the rest** makes a full theme from two colours: the code background and the accent.
+- Drag the target onto anything on your screen to take its colour.
+- A warning sign marks colours that are hard to read. **Fix it for me** changes just enough.
+- `Ctrl+Z` goes back a step.
 
-Your themes live in `%APPDATA%\CodeBlocks\reforged`. Any `.theme` file you put there shows up in the studio, so sharing a theme means sending one file. A file with the same name as a built-in theme replaces it.
+Editing a built-in theme makes a copy, so you can't break anything.
+
+## Share it
+
+| | |
+| --- | --- |
+| **Share** | Offers your theme to the [community gallery](../community/README.md) on GitHub |
+| **Export** | Writes a `.theme` file, or a `.zip` with your icons, corners and sizes too |
+| **Import** | Takes in such files. You can also drop them on the studio |
+| `Ctrl+C`, `Ctrl+V` | Copy the theme as text, for a chat or forum, and paste one |
 
 ## The file
+
+Your themes are text files in `%APPDATA%\CodeBlocks\reforged`. When you edit one in Code::Blocks, every save shows at once. A file with the same name as a built-in theme replaces it.
 
 ```ini
 [theme]
@@ -18,7 +31,6 @@ name    = Citron
 author  = Your name
 tagline = Fresh zest on white
 kind    = light          # light or dark
-order   = 3              # position in the studio
 
 [ui]
 chrome     = #f1f4e2     # top bar, rail and status bar
@@ -53,12 +65,12 @@ function     = #1f5fa8
 
 All colours are needed. A theme with a missing or mistyped colour is left out of the list.
 
-Aim for a contrast of at least 4.5 between `text` and `panel`, and between each syntax colour and `editor`.
-
 ## Icons
 
-Put an `.svg` file with the name of a [built-in icon](../icons) in the same folder to replace it. Icons use a 24 × 24 view box. `currentColor` becomes the text colour and `var(--accent)` the accent.
+Put `.svg` files in `%APPDATA%\CodeBlocks\reforged\icons`, named like the [built-in icon](../icons) they replace, and press **Reload files** in the **Appearance** tab. Icons use a 24 × 24 view box. `currentColor` becomes the text colour, `var(--accent)` the accent, and `var(--red)`, `var(--green)`, `var(--yellow)` and `var(--blue)` the signal colours. Lines of width 1.6 follow the **Icon lines** setting.
 
-## Add your theme to the project
+**Export** as a whole setup packs your icons together with your theme.
 
-Put the file in [`themes/`](../themes) and open a pull request with a screenshot.
+## Your own gallery
+
+A class, club or fork can have a gallery of its own. Set `gallery` in the `reforged` section of `default.conf` to a GitHub project such as `someone/their-fork`, or to the address of a gallery file. `python tools/check_themes.py themes.txt` writes that file from the `community` folder.

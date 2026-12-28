@@ -4,7 +4,7 @@ name    = Chlorophyll
 author  = UI Reforged
 tagline = Forest floor at dusk
 kind    = dark
-order   = 6
+order   = 8
 
 [ui]
 chrome       = #17241c

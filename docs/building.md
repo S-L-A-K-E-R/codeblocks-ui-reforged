@@ -17,6 +17,7 @@ Code::Blocks draws itself with native Windows controls that take their colours f
 - **Native controls** are subclassed as they are created and painted by the plugin (`native.cpp`, `hooks.cpp`, `menus.cpp`, `scrollbars.cpp`). Requests for system colours from Code::Blocks and wxWidgets are answered from the theme. Other programs aren't affected.
 - **Panels and tabs** use the drawing classes that wxWidgets offers for this (`art.cpp`).
 - **Source code** gets a colour set that exists only in memory (`editor.cpp`), so your own syntax colours stay untouched.
+- **The theme studio** (`studio.cpp`) and the colour editor (`maker.cpp`) are drawn on a shared base (`board.cpp`). `theme.cpp` reads, writes, imports and exports themes. `gallery.cpp` fetches the community themes.
 - **The modern layout** is added to the main window as two docked panes (`shell.cpp`). While Code::Blocks closes, the plugin takes them out, so the saved layout is always the original one.
 
 | Folder | |
@@ -24,8 +25,9 @@ Code::Blocks draws itself with native Windows controls that take their colours f
 | `plugin` | The plugin |
 | `installer` | The installer, plain Win32 |
 | `themes`, `icons` | What the plugin loads at start |
+| `community` | Themes for the gallery. GitHub gathers them on the `gallery` branch |
 | `plugin/abi` | Names of the library functions the plugin uses |
-| `tools` | Scripts that generate the icons and the lists in `plugin/abi` |
+| `tools` | Scripts that check themes and generate the icons and the lists in `plugin/abi` |
 
 If the linker reports a missing Code::Blocks or wxWidgets function after a change, run:
 

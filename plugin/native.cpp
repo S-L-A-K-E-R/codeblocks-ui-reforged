@@ -1038,7 +1038,9 @@ void PushColours(HWND window, Kind kind)
             }
             TreeView_SetBkColor(window, Rgb(field));
             TreeView_SetTextColor(window, Rgb(t.text));
-            TreeView_SetItemHeight(window, Dip(window, CurrentLook().compact ? 20 : 25));
+            if (control && control->GetFont() != UiFont(window))
+                control->SetFont(UiFont(window));
+            TreeView_SetItemHeight(window, Dip(window, (CurrentLook().compact ? 20 : 25) * std::max(100, CurrentLook().textSize) / 100));
             break;
         case Kind::List:
             SetWindowTheme(window, mode, nullptr);
@@ -1213,6 +1215,8 @@ void DetachAll()
             control->SetForegroundColour(wxSystemSettings::GetColour(wxSYS_COLOUR_WINDOWTEXT));
         }
         if (kind == Kind::Tree) {
+            if (control)
+                control->SetFont(wxSystemSettings::GetFont(wxSYS_DEFAULT_GUI_FONT));
             TreeView_SetItemHeight(window, -1);
             SetWindowLongPtrW(window, GWL_STYLE, (GetWindowLongPtrW(window, GWL_STYLE) | TVS_HASLINES) & ~TVS_FULLROWSELECT);
         }

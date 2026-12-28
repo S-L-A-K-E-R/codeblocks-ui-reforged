@@ -90,8 +90,11 @@ wxBitmap Icon(const std::string& name, int size, const wxColour& ink, const wxCo
         return wxBitmap();
     std::string svg = *source;
     const Theme& t = Current();
+    const Look& look = CurrentLook();
+    if (look.iconWeight != 1)
+        Replace(svg, "stroke-width=\"1.6\"", look.iconWeight ? "stroke-width=\"2.1\"" : "stroke-width=\"1.2\"");
     Replace(svg, "currentColor", Hex(ink));
-    Replace(svg, "var(--accent)", Hex(accent));
+    Replace(svg, "var(--accent)", Hex(look.plainIcons ? ink : accent));
     Replace(svg, "var(--red)", Hex(t.red));
     Replace(svg, "var(--green)", Hex(t.green));
     Replace(svg, "var(--yellow)", Hex(t.yellow));
@@ -105,11 +108,21 @@ wxBitmap Icon(const std::string& name, int size, const wxColour& ink, const wxCo
 const wxFont& UiFont(HWND window, double scale, bool bold)
 {
     static std::map<std::tuple<int, int, bool>, wxFont> fonts;
+    static wxString face;
+    static int size = 100;
+    const Look& look = CurrentLook();
+    if (face != look.font || size != look.textSize) {
+        fonts.clear();
+        face = look.font;
+        size = look.textSize;
+    }
     const int dpi = Dip(window, 96);
     wxFont& font = fonts[{dpi, static_cast<int>(scale * 100), bold}];
     if (!font.IsOk()) {
         font = wxSystemSettings::GetFont(wxSYS_DEFAULT_GUI_FONT);
-        font.SetFractionalPointSize(font.GetFractionalPointSize() * scale);
+        if (!face.empty())
+            font.SetFaceName(face);   // keeps the old one if it is not installed
+        font.SetFractionalPointSize(font.GetFractionalPointSize() * scale * size / 100);
         if (bold)
             font.SetWeight(wxFONTWEIGHT_SEMIBOLD);
     }

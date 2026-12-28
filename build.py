@@ -91,7 +91,7 @@ def fetch(name):
 
 def compile_all(sources, folder, flags):
     folder.mkdir(parents=True, exist_ok=True)
-    headers = max(path.stat().st_mtime for path in sources[0].parent.glob('*.h'))
+    headers = max(path.stat().st_mtime for path in [ROOT / 'VERSION', *sources[0].parent.glob('*.h')])
     objects, stale = [], []
     for source in sources:
         output = folder / (source.stem + '.o')
@@ -130,7 +130,7 @@ def build_plugin():
         libraries.append(library)
     dll = BUILD / 'UIReforged.dll'
     run(tool('g++'), '-shared', *STATIC, '-o', dll, *objects, *libraries,
-        *'-lgdiplus -lcomctl32 -luxtheme -lgdi32 -lmsimg32 -lole32 -luuid -loleacc'.split())
+        *'-lgdiplus -lcomctl32 -luxtheme -lgdi32 -lmsimg32 -lole32 -luuid -loleacc -lwinhttp -lshell32'.split())
 
     resources = BUILD / 'UIReforged.zip'
     with zipfile.ZipFile(resources, 'w', zipfile.ZIP_DEFLATED) as archive:

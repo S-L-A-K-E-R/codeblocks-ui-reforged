@@ -4,7 +4,7 @@ name    = Cherenkov
 author  = UI Reforged
 tagline = Reactor-pool teal
 kind    = dark
-order   = 4
+order   = 6
 
 [ui]
 chrome       = #0c2226

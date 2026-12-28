@@ -4,7 +4,7 @@ name    = Cinnabar
 author  = UI Reforged
 tagline = Ink, paper and one loud red
 kind    = dark
-order   = 5
+order   = 7
 
 [ui]
 chrome       = #a31621

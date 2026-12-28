@@ -154,8 +154,10 @@ public:
         if (m_themes.empty())
             return 1;
         for (size_t i = 0; i < m_themes.size(); ++i)
-            if (std::wstring(m_themes[i].id.begin(), m_themes[i].id.end()) == preset.theme)
+            if (std::wstring(m_themes[i].id.begin(), m_themes[i].id.end()) == preset.theme) {
                 m_theme = i;
+                m_picked = true;
+            }
         m_scope = preset.scope;
         for (const std::wstring& folder : FindCodeBlocks())
             m_found.push_back(Inspect(folder));
@@ -448,25 +450,26 @@ private:
             Text(g, Tr(L"May ask for permission", L"Peut demander une autorisation"), RECT{x + total + D(12), y, right, y + D(34)}, Font(9), t["muted"], DT_SINGLELINE | DT_VCENTER | DT_END_ELLIPSIS);
 
         y += D(56);
+        const bool installed = IsInstalled(m_choice.folder, Scope::JustMe) || IsInstalled(m_choice.folder, Scope::Everyone);
+        const bool keeps = installed && !m_picked;   // an update leaves the user's theme alone
         Label(g, Tr(L"Start with", L"Commencer avec"), x, y);
-        Text(g, t.name, RECT{x + Wide(Tr(L"Start with", L"Commencer avec"), Font(9.75)) + D(6), y, right, y + D(20)}, Font(9.75, FW_SEMIBOLD), t["text"]);
+        Text(g, keeps ? std::wstring(Tr(L"the theme you have", L"votre th\u00e8me actuel")) : std::wstring(t.name), RECT{x + Wide(Tr(L"Start with", L"Commencer avec"), Font(9.75)) + D(6), y, right, y + D(20)}, Font(9.75, FW_SEMIBOLD), t["text"]);
         y += D(26);
         int dot = x;
         for (size_t i = 0; i < m_themes.size(); ++i) {
             const RECT cell{dot, y, dot + D(34), y + D(34)};
-            const bool on = i == m_theme;
+            const bool on = i == m_theme && !keeps;
             const Color ring = on ? t["accent"] : Hot() || Focused() ? t["text"] : Mix(t["line"], t["muted"], 0.3);
             if (on || Hot() || Focused())
                 Box(g, cell, D(17), Color(0, 0, 0, 0), &ring, 2);
             const Color edge = Mix(t["line"], t["muted"], 0.5);
             Box(g, RECT{cell.left + D(4), cell.top + D(4), cell.right - D(4), cell.bottom - D(4)}, D(13), m_themes[i]["editor"], &edge);
             Box(g, RECT{cell.left + D(11), cell.top + D(11), cell.right - D(11), cell.bottom - D(11)}, D(6), m_themes[i]["accent"]);
-            Add(cell, [this, i] { m_theme = i; });
+            Add(cell, [this, i] { m_theme = i; m_picked = true; });
             dot += D(41);
         }
 
         const int bottom = m_height - D(66);
-        const bool installed = IsInstalled(m_choice.folder, Scope::JustMe) || IsInstalled(m_choice.folder, Scope::Everyone);
         const std::wstring label = installed ? Tr(L"Update", L"Mettre \u00e0 jour") : Tr(L"Install", L"Installer");
         if (installed)
             Button(g, RECT{x, bottom, x + D(110), bottom + D(40)}, Tr(L"Remove", L"D\u00e9sinstaller"), false, [this] { Start(true); });
@@ -645,7 +648,8 @@ private:
             Request request;
             request.folder = m_choice.folder;
             request.scope = m_scope;
-            request.theme.assign(T().id.begin(), T().id.end());
+            if (m_picked || !(IsInstalled(request.folder, Scope::JustMe) || IsInstalled(request.folder, Scope::Everyone)))
+                request.theme.assign(T().id.begin(), T().id.end());
             Sleep(350);   // long enough to see what is happening
             ok = m_removingNow ? DoRemove(m_choice.folder, m_window, error) : DoInstall(request, m_window, error);
         }
@@ -778,6 +782,7 @@ private:
     HDC m_dc = nullptr;
     int m_dpi = 96, m_height = 0, m_hot = -1, m_focus = 0, m_result = 0;
     size_t m_theme = 0;
+    bool m_picked = false;
     bool m_keyboard = false, m_removing = false, m_removingNow = false, m_waiting = false;
     State m_state = Choosing;
     Scope m_scope = Scope::JustMe;

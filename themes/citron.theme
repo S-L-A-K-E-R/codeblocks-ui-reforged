@@ -4,7 +4,7 @@ name    = Citron
 author  = UI Reforged
 tagline = Fresh zest on white
 kind    = light
-order   = 3
+order   = 5
 
 [ui]
 chrome       = #f1f4e2

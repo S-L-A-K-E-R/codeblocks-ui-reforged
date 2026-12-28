@@ -4,7 +4,7 @@ name    = Carbon
 author  = UI Reforged
 tagline = Neutral graphite, copper light
 kind    = dark
-order   = 2
+order   = 4
 
 [ui]
 chrome       = #1d1e20

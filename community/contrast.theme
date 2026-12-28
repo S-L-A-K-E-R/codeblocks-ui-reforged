@@ -1,0 +1,36 @@
+# Contrast - a community theme for UI Reforged.
+[theme]
+name    = Contrast
+author  = UI Reforged
+tagline = Black, white and no doubt
+kind    = dark
+
+[ui]
+chrome       = #000000
+panel        = #000000
+editor       = #000000
+raised       = #262626
+line         = #6e6e6e
+text         = #ffffff
+muted        = #d6d6d6
+accent       = #ffd800
+on_accent    = #000000
+selection    = #1f4fa8
+
+[signals]
+red          = #ff8a80
+green        = #6dff8a
+yellow       = #ffe14d
+blue         = #7cc4ff
+
+[syntax]
+comment      = #bdbdbd
+doc          = #b8d6b8
+keyword      = #ffd800
+type         = #6df0ff
+string       = #a6ff9c
+character    = #d0ffb0
+number       = #ffb3f0
+preprocessor = #ffb870
+operator     = #ffffff
+function     = #9fd0ff
