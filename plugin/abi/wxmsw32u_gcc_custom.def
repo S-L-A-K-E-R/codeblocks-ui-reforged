@@ -469,6 +469,8 @@ EXPORTS
     _ZNK7wxImage5ScaleEii20wxImageResizeQuality
     _ZNK7wxImage7GetDataEv
     _ZNK7wxImage8GetAlphaEv
+    _ZNK7wxImage8GetWidthEv
+    _ZNK7wxImage9GetHeightEv
     _ZNK7wxRegEx7MatchesERK8wxStringi
     _ZNK7wxRegEx8GetMatchEPyS0_y
     _ZNK7wxRegEx8GetMatchERK8wxStringy

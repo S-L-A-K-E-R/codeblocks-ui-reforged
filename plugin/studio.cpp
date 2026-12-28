@@ -396,6 +396,7 @@ private:
             Library::Get().Load();
             Change([](Look&) {});
         });
+        Switch(canvas, second - D(8), y, half, "Glint on the logo", "When Code::Blocks opens and when you point at it", look.glint, [this] { Tune([](Look& l) { l.glint = !l.glint; }); });
     }
 
     /// Nothing on the main window depends on these settings, so there is nothing to apply.

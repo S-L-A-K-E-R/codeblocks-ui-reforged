@@ -5,6 +5,7 @@
 #include <wx/image.h>
 #include <wx/settings.h>
 #include <algorithm>
+#include <cmath>
 using std::min;
 using std::max;
 #include <objidl.h>
@@ -134,6 +135,26 @@ wxBitmap ProgramIcon(int size)
     if (!bitmap.IsOk())
         bitmap = wxBitmap(original.Scale(size, size, wxIMAGE_QUALITY_HIGH));
     return bitmap;
+}
+
+wxBitmap Glint(const wxBitmap& picture, double way)
+{
+    wxImage image = picture.ConvertToImage();
+    if (!image.IsOk() || way <= 0 || way >= 1)
+        return picture;
+    const int width = image.GetWidth(), height = image.GetHeight();
+    // A broad band and a thin one behind it, slanted, coming from the upper left.
+    const double at = -0.35 + 2.25 * way * way * (3 - 2 * way);
+    const auto band = [](double distance, double wide) { return std::exp(-distance * distance / (wide * wide)); };
+    unsigned char* pixel = image.GetData();
+    for (int y = 0; y < height; ++y)
+        for (int x = 0; x < width; ++x) {
+            const double place = (x + 0.5) / width + 0.55 * (y + 0.5) / height;
+            const double light = std::min(1.0, 0.8 * band(place - at, 0.16) + 0.4 * band(place - at + 0.34, 0.05));
+            for (int channel = 0; channel < 3; ++channel, ++pixel)
+                *pixel = static_cast<unsigned char>(*pixel + (255 - *pixel) * light);
+        }
+    return wxBitmap(image);
 }
 
 const wxFont& UiFont(HWND window, double scale, bool bold)

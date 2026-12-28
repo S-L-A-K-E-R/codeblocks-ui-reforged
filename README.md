@@ -50,7 +50,7 @@ Download `UIReforged.cbplugin`, open **Plugins > Manage plugins > Install new**,
 
 <img src="docs/media/effects.webp" width="900" alt="Glass menus, and the sliders that shape them">
 
-**Quick, smooth motion.** Menus, windows, panels and theme changes arrive with a short curve instead of a jump. Choose Fade, Glide or Spring, and a speed for each kind, or none at all. If animations are off in Windows, they are off here too.
+**Quick, smooth motion.** Menus, windows, panels and theme changes arrive with a short curve instead of a jump. Choose Fade, Glide or Spring, and a speed for each kind, or none at all. A single glint passes over the Code::Blocks logo when the program opens and when you point at it. If animations are off in Windows, they are off here too.
 
 **Community gallery.** Try on themes that other people made, keep the ones you like, and offer yours to everyone in a few clicks.
 

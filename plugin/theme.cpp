@@ -89,7 +89,7 @@ const std::pair<const char*, int Look::*> Shared[] = {
     {"corners", &Look::corners}, {"text_size", &Look::textSize}, {"icon_weight", &Look::iconWeight}, {"rail", &Look::rail},
     {"glass_clear", &Look::glassClear}, {"glass_blur", &Look::glassBlur}, {"glass_bend", &Look::glassBend}, {"motion", &Look::motion},
     {"menu_speed", &Look::menuSpeed}, {"window_speed", &Look::windowSpeed}, {"panel_speed", &Look::panelSpeed}, {"control_speed", &Look::controlSpeed}};
-const std::pair<const char*, bool Look::*> SharedSwitches[] = {{"compact", &Look::compact}, {"plain_icons", &Look::plainIcons}, {"glass", &Look::glass}};
+const std::pair<const char*, bool Look::*> SharedSwitches[] = {{"compact", &Look::compact}, {"plain_icons", &Look::plainIcons}, {"glass", &Look::glass}, {"glint", &Look::glint}};
 
 void Tame(Look& look)
 {
@@ -222,6 +222,7 @@ void Look::Load()
     iconWeight = cfg->ReadInt("/icon_weight", iconWeight);
     plainIcons = cfg->ReadBool("/plain_icons", plainIcons);
     ownIcons = cfg->ReadBool("/own_icons", ownIcons);
+    glint = cfg->ReadBool("/glint", glint);
     rail = cfg->ReadInt("/rail", rail);
     for (const auto& setting : Shared)
         this->*setting.second = cfg->ReadInt(wxString("/") + setting.first, this->*setting.second);
@@ -245,6 +246,7 @@ void Look::Save() const
     cfg->Write("/icon_weight", iconWeight);
     cfg->Write("/plain_icons", plainIcons);
     cfg->Write("/own_icons", ownIcons);
+    cfg->Write("/glint", glint);
     cfg->Write("/rail", rail);
     for (const auto& setting : Shared)
         cfg->Write(wxString("/") + setting.first, this->*setting.second);

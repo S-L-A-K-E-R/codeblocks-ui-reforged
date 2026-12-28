@@ -64,6 +64,7 @@ struct Look {
     int iconWeight = 1;         ///< Icon lines: 0 fine, 1 regular, 2 bold.
     bool plainIcons = false;    ///< One ink instead of two.
     bool ownIcons = true;       ///< Use the icons in the user's folder.
+    bool glint = true;          ///< Light passes over the logo at the start and under the mouse.
     int rail = Left;            ///< Side of the activity rail.
 
     bool glass = true;          ///< Menus and the command palette are made of glass.

@@ -23,6 +23,8 @@ wxBitmap Icon(const std::string& name, int size, const wxColour& ink, const wxCo
 bool HasIcon(const std::string& name);
 /// Code::Blocks' own logo, taken from the running program.
 wxBitmap ProgramIcon(int size);
+/// The picture with a band of light on its way across; `way` goes from 0 to 1. The picture itself stays as it is.
+wxBitmap Glint(const wxBitmap& picture, double way);
 void ClearIconCache();
 
 /// Draws into an off-screen bitmap and copies it to the target when destroyed.

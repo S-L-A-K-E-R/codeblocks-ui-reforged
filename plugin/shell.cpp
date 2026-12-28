@@ -74,12 +74,14 @@ public:
         SetBackgroundStyle(wxBG_STYLE_PAINT);
         Bind(wxEVT_PAINT, &TopBar::OnPaint, this);
         Bind(wxEVT_MOTION, &TopBar::OnMotion, this);
-        Bind(wxEVT_LEAVE_WINDOW, [this](wxMouseEvent&) { SetHot(-1); });
+        Bind(wxEVT_LEAVE_WINDOW, [this](wxMouseEvent&) { SetHot(-1); m_onLogo = false; });
         Bind(wxEVT_LEFT_DOWN, &TopBar::OnClick, this);
         Bind(wxEVT_LEFT_DCLICK, &TopBar::OnClick, this);
         Bind(wxEVT_SIZE, [this](wxSizeEvent& event) { Refresh(); event.Skip(); });
         s_bar = this;
         SetWindowSubclass(Handle(m_frame), FrameProc, FrameId, 0);
+        m_clock.Bind(wxEVT_TIMER, [this](wxTimerEvent&) { RefreshRect(LogoPlace(), false); });
+        m_greeting.Bind(wxEVT_TIMER, [this](wxTimerEvent&) { Glow(); });
         UpdateFrame();
     }
 
@@ -103,6 +105,10 @@ public:
     /// wxWidgets keeps handling the menu (shortcuts, updates); only the native strip goes away.
     void Keep()
     {
+        if (!m_greeted && Manager::IsAppStartedUp()) {   // once everything is loaded, and after a breath
+            m_greeted = true;
+            m_greeting.StartOnce(600);
+        }
         if (::GetMenu(Handle(m_frame)))
             ::SetMenu(Handle(m_frame), nullptr);
         const wxString state = Signature();
@@ -113,6 +119,30 @@ public:
     }
 
 private:
+    wxRect LogoPlace() const
+    {
+        const int size = Dip(Handle(this), 24);
+        return wxRect(Dip(Handle(this), 12), (GetClientSize().y - size) / 2, size, size);
+    }
+
+    /// One pass of light over the logo. It never repeats by itself: nothing should move while someone reads code.
+    void Glow()
+    {
+        if (!CurrentLook().glint || !WindowsAnimates() || GlowWay() < 1)
+            return;
+        m_glow = GetTickCount64();
+        RefreshRect(LogoPlace(), false);
+    }
+    double GlowWay() const { return m_glow ? std::min(1.0, (GetTickCount64() - m_glow) / 850.0) : 1; }
+
+    void Point(int x, int y)
+    {
+        const bool there = LogoPlace().Inflate(Dip(Handle(this), 4)).Contains(x, y);
+        if (there && !m_onLogo)
+            Glow();
+        m_onLogo = there;
+    }
+
     enum Type { MenuItem, Overflow, Search, Target, Command, Theme, Minimize, Maximize, Close };
     struct Item { Type type; RECT place; wxString label; std::string icon; int id = 0; bool enabled = true; };
 
@@ -232,10 +262,13 @@ private:
         const bool active = m_frame->IsActive();
         const int icon = Dip(window, 17);
         const double radius = CurrentLook().Radius();
-        const int logo = Dip(window, 24);
+        const int logo = LogoPlace().width;
         const wxBitmap program = Library::Get().IsOwnIcon("logo") ? Icon("logo", logo, strong, accent) : ProgramIcon(logo);
-        if (program.IsOk())
-            canvas.Bitmap(program, Dip(window, 12), (area.height - logo) / 2);
+        if (program.IsOk()) {
+            canvas.Bitmap(Glint(program, GlowWay()), LogoPlace().x, LogoPlace().y);
+            if (GlowWay() < 1)
+                m_clock.StartOnce(15);
+        }
         else
             canvas.Icon("reforged", RECT{Dip(window, 10), 0, Dip(window, 38), area.height}, Dip(window, 22), strong, accent);
 
@@ -316,7 +349,11 @@ private:
         Refresh();
     }
 
-    void OnMotion(wxMouseEvent& event) { SetHot(HitTest(event.GetX(), event.GetY())); }
+    void OnMotion(wxMouseEvent& event)
+    {
+        SetHot(HitTest(event.GetX(), event.GetY()));
+        Point(event.GetX(), event.GetY());
+    }
 
     void OnClick(wxMouseEvent& event)
     {
@@ -510,11 +547,13 @@ private:
                     POINT at{GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam)};
                     ::ScreenToClient(Handle(s_bar), &at);
                     s_bar->SetHot(wParam == HTMAXBUTTON ? s_bar->HitTest(at.x, at.y) : -1);
+                    s_bar->Point(at.x, at.y);
                     TRACKMOUSEEVENT track{sizeof track, TME_LEAVE | TME_NONCLIENT, window, 0};
                     TrackMouseEvent(&track);
                 }
                 break;
             case WM_NCMOUSELEAVE:
+                s_bar->m_onLogo = false;
                 if (Merged())
                     s_bar->SetHot(-1);
                 break;
@@ -565,6 +604,9 @@ private:
     HMENU m_rootMenu = nullptr;
     int m_hot = -1, m_firstHidden = 0, m_openMenu = -1, m_nextMenu = -1;
     bool m_onSubmenu = false, m_atRoot = true, m_cues = false;
+    wxTimer m_clock, m_greeting;
+    ULONGLONG m_glow = 0;
+    bool m_onLogo = false, m_greeted = false;
 };
 
 TopBar* TopBar::s_bar = nullptr;
