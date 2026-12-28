@@ -1,5 +1,6 @@
 // Process-level plumbing: system colours, dark mode flags and window tracking.
 #include "sdk.h"
+#include "motion.h"
 #include "native.h"
 #include "paint.h"
 #include "theme.h"
@@ -18,6 +19,17 @@ namespace {
 
 DWORD WINAPI ThemedGetSysColor(int index) { return Rgb(SystemColour(index)); }
 HBRUSH WINAPI ThemedGetSysColorBrush(int index) { return BrushFor(SystemColour(index)); }
+
+/// Our own animation takes the place of the one Windows plays.
+UINT Still(UINT flags) { return Duration(Motion::Menus) || CurrentLook().glass ? flags | TPM_NOANIMATION : flags; }
+BOOL WINAPI StillTrackPopupMenu(HMENU menu, UINT flags, int x, int y, int reserved, HWND window, const RECT* area)
+{
+    return ::TrackPopupMenu(menu, Still(flags), x, y, reserved, window, area);
+}
+BOOL WINAPI StillTrackPopupMenuEx(HMENU menu, UINT flags, int x, int y, HWND window, LPTPMPARAMS limits)
+{
+    return ::TrackPopupMenuEx(menu, Still(flags), x, y, window, limits);
+}
 
 struct Patch { void** slot; void* original; HMODULE module; };
 std::vector<Patch> g_patches;
@@ -109,6 +121,7 @@ LRESULT CALLBACK WindowHook(int code, WPARAM wParam, LPARAM lParam)
             PostMessageW(g_queue, WM_APP, 0, 0);
         g_pending.push_back(reinterpret_cast<HWND>(wParam));
         AttachMenuWindow(reinterpret_cast<HWND>(wParam));
+        GreetDialog(reinterpret_cast<HWND>(wParam));
     } else if (code == HCBT_MINMAX && reinterpret_cast<HWND>(wParam) == g_awaited) {
         // A window that is first shown maximised gets no other notice before it is on screen.
         g_awaited = nullptr;
@@ -213,6 +226,8 @@ void PatchModules()
         g_patchedModules.insert(modules[i]);
         PatchImport(modules[i], "GetSysColor", reinterpret_cast<void*>(&ThemedGetSysColor));
         PatchImport(modules[i], "GetSysColorBrush", reinterpret_cast<void*>(&ThemedGetSysColorBrush));
+        PatchImport(modules[i], "TrackPopupMenu", reinterpret_cast<void*>(&StillTrackPopupMenu));
+        PatchImport(modules[i], "TrackPopupMenuEx", reinterpret_cast<void*>(&StillTrackPopupMenuEx));
         if (file.AfterLast('\\').StartsWith("wxmsw"))
             PatchImport(modules[i], "GetProcAddress", reinterpret_cast<void*>(&HookedGetProcAddress));
     }

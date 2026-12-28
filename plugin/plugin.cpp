@@ -3,6 +3,7 @@
 #include "sdk.h"
 #include "art.h"
 #include "editor.h"
+#include "motion.h"
 #include "native.h"
 #include "paint.h"
 #include "palette.h"
@@ -62,7 +63,7 @@ private:
     bool m_started = false, m_resting = false, m_closing = false;
     const int m_idPalette = wxNewId(), m_idStudio = wxNewId();
     wxMenu* m_themeMenu = nullptr;
-    wxString m_menuState;
+    wxString m_menuState, m_applied;
 };
 
 namespace {
@@ -211,14 +212,28 @@ void ReforgedPlugin::ApplyLook()
         return;
     look.Save();
 
-    wxWindowUpdateLocker freeze(Manager::Get()->GetAppFrame());
-    m_editors->Apply();
-    DressLogs();
-    RestyleAll();
-    m_shell->Apply();
-    m_shell->RefreshBars();
-    if (m_themeMenu)
-        FillThemeMenu();
+    // While someone drags a colour, every step has to show at once.
+    const bool dragging = look.theme == "reforged-draft" && m_applied == look.theme;
+    m_applied = look.theme;
+    std::unique_ptr<Dissolve> change;
+    if (!dragging)
+        change.reset(new Dissolve(static_cast<HWND>(Manager::Get()->GetAppFrame()->GetHWND()), Motion::Panels));
+    {
+        wxWindowUpdateLocker freeze(Manager::Get()->GetAppFrame());
+        m_editors->Apply();
+        DressLogs();
+        RestyleAll();
+        m_shell->Apply();
+        m_shell->RefreshBars();
+        if (m_themeMenu)
+            FillThemeMenu();
+    }
+    if (change)   // the new picture has to be ready before the old one fades
+        EnumThreadWindows(GetCurrentThreadId(), [](HWND window, LPARAM) -> BOOL {
+            if (IsWindowVisible(window))
+                RedrawWindow(window, nullptr, nullptr, RDW_INVALIDATE | RDW_FRAME | RDW_ALLCHILDREN | RDW_UPDATENOW);
+            return TRUE;
+        }, 0);
 }
 
 void ReforgedPlugin::OnEditor(CodeBlocksEvent& event)

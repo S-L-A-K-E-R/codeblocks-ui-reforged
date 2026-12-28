@@ -86,8 +86,10 @@ bool WriteText(const wxString& path, const wxString& text)
 
 /// The settings that travel with a shared setup.
 const std::pair<const char*, int Look::*> Shared[] = {
-    {"corners", &Look::corners}, {"text_size", &Look::textSize}, {"icon_weight", &Look::iconWeight}, {"rail", &Look::rail}};
-const std::pair<const char*, bool Look::*> SharedSwitches[] = {{"compact", &Look::compact}, {"plain_icons", &Look::plainIcons}};
+    {"corners", &Look::corners}, {"text_size", &Look::textSize}, {"icon_weight", &Look::iconWeight}, {"rail", &Look::rail},
+    {"glass_clear", &Look::glassClear}, {"glass_blur", &Look::glassBlur}, {"glass_bend", &Look::glassBend}, {"motion", &Look::motion},
+    {"menu_speed", &Look::menuSpeed}, {"window_speed", &Look::windowSpeed}, {"panel_speed", &Look::panelSpeed}, {"control_speed", &Look::controlSpeed}};
+const std::pair<const char*, bool Look::*> SharedSwitches[] = {{"compact", &Look::compact}, {"plain_icons", &Look::plainIcons}, {"glass", &Look::glass}};
 
 void Tame(Look& look)
 {
@@ -95,6 +97,11 @@ void Tame(Look& look)
     look.textSize = std::max(80, std::min(150, look.textSize));
     look.iconWeight = std::max(0, std::min(2, look.iconWeight));
     look.rail = std::max(0, std::min(2, look.rail));
+    for (int Look::*part : {&Look::glassClear, &Look::glassBlur, &Look::glassBend})
+        look.*part = std::max(0, std::min(100, look.*part));
+    look.motion = std::max(0, std::min(2, look.motion));
+    for (int Look::*speed : {&Look::menuSpeed, &Look::windowSpeed, &Look::panelSpeed, &Look::controlSpeed})
+        look.*speed = std::max(0, std::min(3, look.*speed));
 }
 
 } // namespace
@@ -216,6 +223,9 @@ void Look::Load()
     plainIcons = cfg->ReadBool("/plain_icons", plainIcons);
     ownIcons = cfg->ReadBool("/own_icons", ownIcons);
     rail = cfg->ReadInt("/rail", rail);
+    for (const auto& setting : Shared)
+        this->*setting.second = cfg->ReadInt(wxString("/") + setting.first, this->*setting.second);
+    glass = cfg->ReadBool("/glass", glass);
     Tame(*this);
 }
 
@@ -236,6 +246,9 @@ void Look::Save() const
     cfg->Write("/plain_icons", plainIcons);
     cfg->Write("/own_icons", ownIcons);
     cfg->Write("/rail", rail);
+    for (const auto& setting : Shared)
+        cfg->Write(wxString("/") + setting.first, this->*setting.second);
+    cfg->Write("/glass", glass);
 }
 
 Library& Library::Get()

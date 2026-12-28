@@ -2,6 +2,7 @@
 #include "board.h"
 #include <wx/dcclient.h>
 #include <algorithm>
+#include <cmath>
 
 namespace reforged {
 
@@ -30,6 +31,21 @@ Board::Board(wxWindow* parent, const wxString& title, const wxSize& dips)
     m_canvas->SetSize(GetClientSize());
     CentreOnParent();
     m_canvas->SetFocus();
+    m_clock.Bind(wxEVT_TIMER, [this](wxTimerEvent&) { m_canvas->Refresh(); });
+}
+
+double Board::Follow(const Tween& tween)
+{
+    if (tween.Moving() && !m_clock.IsRunning())
+        m_clock.StartOnce(12);
+    return tween.Value();
+}
+
+double Board::Glide(const wxString& key, double target)
+{
+    Tween& tween = m_tweens[key];
+    tween.Go(target);
+    return Follow(tween);
 }
 
 void Board::OnPaint(wxPaintEvent&)
@@ -137,12 +153,20 @@ int Board::Segments(Canvas& canvas, int x, int y, const std::vector<wxString>& l
     }
     const int radius = CurrentLook().Radius();
     canvas.Box(RECT{x, y, x + width + D(4), y + D(30)}, radius, t.editor, t.line);
+    if (active >= 0 && active < static_cast<int>(labels.size())) {   // the mark slides from one to the next
+        int left = x + D(2);
+        for (int i = 0; i < active; ++i)
+            left += widths[i];
+        const wxString key = m_row + labels.front() + labels.back();
+        const int from = static_cast<int>(std::lround(Glide(key + "<", left))), to = static_cast<int>(std::lround(Glide(key + ">", left + widths[active])));
+        canvas.Box(RECT{std::max(x + D(1), from), y + D(2), std::min(x + width + D(3), to), y + D(28)}, std::max(0, radius - 2), t.accent);
+    }
     int at = x + D(2);
     for (size_t i = 0; i < labels.size(); ++i) {
         const wxRect cell(at, y + D(2), widths[i], D(26));
         const bool on = static_cast<int>(i) == active;
-        if (on || Hot())
-            canvas.Box(ToRect(cell), std::max(0, radius - 2), on ? t.accent : Mix(t.editor, t.text, 0.07));
+        if (!on && Hot())
+            canvas.Box(ToRect(cell), std::max(0, radius - 2), Mix(t.editor, t.text, 0.07));
         canvas.Text(labels[i], ToRect(cell), Font(), on ? t.onAccent : t.text, DT_SINGLELINE | DT_VCENTER | DT_CENTER | DT_NOPREFIX);
         Add(cell, [pick, i] { pick(static_cast<int>(i)); });
         at += widths[i];
@@ -158,8 +182,9 @@ void Board::Switch(Canvas& canvas, int x, int y, int width, const wxString& labe
         canvas.Box(ToRect(place), CurrentLook().Radius(), Mix(t.panel, t.text, 0.05));
     const int w = D(34), h = D(18), left = x + D(8), top = y + D(12);
     const bool sharp = CurrentLook().corners == Look::Sharp;
-    canvas.Box(RECT{left, top, left + w, top + h}, sharp ? 0 : h / 2.0, on ? t.accent : t.editor, on ? t.accent : Mix(t.line, t.muted, 0.5));
-    const double knob = on ? left + w - h / 2.0 : left + h / 2.0;
+    const double moved = Glide(label, on ? 1 : 0), lit = std::max(0.0, std::min(1.0, moved));
+    canvas.Box(RECT{left, top, left + w, top + h}, sharp ? 0 : h / 2.0, Mix(t.editor, t.accent, lit), Mix(Mix(t.line, t.muted, 0.5), t.accent, lit));
+    const double knob = left + h / 2.0 + (w - h) * std::max(-0.1, std::min(1.1, moved));
     if (sharp)
         canvas.Fill(RECT{int(knob) - D(5), top + D(4), int(knob) + D(5), top + h - D(4)}, on ? t.onAccent : t.muted);
     else
@@ -167,6 +192,27 @@ void Board::Switch(Canvas& canvas, int x, int y, int width, const wxString& labe
     canvas.Text(label, RECT{left + w + D(12), y + D(4), x + width, y + D(23)}, Font(), t.text, DT_SINGLELINE | DT_VCENTER);
     canvas.Text(detail, RECT{left + w + D(12), y + D(22), x + width - D(4), y + D(40)}, Font(0.88), t.muted, DT_SINGLELINE | DT_VCENTER | DT_END_ELLIPSIS);
     Add(place, std::move(toggle));
+}
+
+void Board::Slider(Canvas& canvas, int x, int y, int width, const wxString& label, int value, bool enabled, const std::function<void(int)>& change)
+{
+    const Theme& t = Current();
+    const wxRect track(x + D(108), y, width - D(108) - D(48), D(30));
+    const wxColour quiet = Mix(t.muted, t.panel, 0.45);
+    canvas.Text(label, RECT{x, y, track.x, y + D(30)}, Font(), enabled ? t.muted : quiet, DT_SINGLELINE | DT_VCENTER);
+    canvas.Text(wxString::Format("%d%%", value), RECT{track.GetRight() + D(8), y, x + width, y + D(30)}, Font(), enabled ? t.text : quiet, DT_SINGLELINE | DT_VCENTER | DT_RIGHT);
+    const int middle = y + D(15), thick = D(4), at = track.x + (track.width - 1) * value / 100;
+    const double radius = CurrentLook().corners == Look::Sharp ? 0 : thick / 2.0;
+    canvas.Box(RECT{track.x, middle - thick / 2, track.x + track.width, middle + thick - thick / 2}, radius, Mix(t.line, t.muted, 0.35));
+    canvas.Box(RECT{track.x, middle - thick / 2, at, middle + thick - thick / 2}, radius, enabled ? t.accent : quiet);
+    canvas.Dot(at, middle, D(Hot() && enabled ? 9 : 8), t.panel);
+    canvas.Dot(at, middle, D(Hot() && enabled ? 8 : 7), enabled ? t.accent : quiet);
+    if (enabled)
+        Add(track.Inflate(D(8), 0), {}, [change, track](const wxPoint& mouse) {
+            change(std::max(0, std::min(100, static_cast<int>(std::lround(100.0 * (mouse.x - track.x) / (track.width - 1))))));
+        });
+    else
+        Add(track, {});
 }
 
 } // namespace reforged

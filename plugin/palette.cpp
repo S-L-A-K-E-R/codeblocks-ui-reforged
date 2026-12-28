@@ -2,7 +2,12 @@
 #include "palette.h"
 #include "art.h"
 #include "native.h"
+#include "glass.h"
+#include "motion.h"
 #include "paint.h"
+#include <wx/timer.h>
+#include <cmath>
+#include <memory>
 #include "shell.h"
 #include "theme.h"
 #include <wx/dcclient.h>
@@ -154,6 +159,7 @@ public:
             event.Skip();
         });
 
+        m_clock.Bind(wxEVT_TIMER, [this](wxTimerEvent&) { m_list->Refresh(); });
         const wxPoint at = parent->ClientToScreen(wxPoint((parent->GetClientSize().x - width) / 2, Dip(window, 52)));
         SetPosition(at);
         Filter();
@@ -161,6 +167,17 @@ public:
     }
 
     ~Palette() override { g_palette = nullptr; }
+
+    /// Takes the picture behind the palette; call this just before it is shown.
+    void Prepare()
+    {
+        const HWND window = static_cast<HWND>(GetHandle());
+        RECT area;
+        GetWindowRect(window, &area);
+        if (CurrentLook().glass)
+            m_glass.reset(Glass::BehindWindow(area, Paper(), CurrentLook().Radius() ? CurrentLook().Radius() + Dip(window, 4) : 0, window));
+        Appear(window);
+    }
 
     void Dismiss()
     {
@@ -251,9 +268,15 @@ private:
         const HWND window = static_cast<HWND>(GetHandle());
         const wxRect area(GetClientSize());
         Canvas canvas(paint, area, Paper());
-        canvas.Box(ToRect(area), 0, wxColour(), t.line);
+        if (m_glass) {
+            canvas.Backdrop(m_glass->Dc(), 0, 0);
+            const wxRect field = m_input->GetRect().Inflate(Dip(window, 7), Dip(window, 4));   // text boxes cannot be clear
+            canvas.Box(ToRect(field), CurrentLook().Radius(), Paper());
+        } else {
+            canvas.Box(ToRect(area), 0, wxColour(), t.line);
+        }
         canvas.Icon("find", RECT{Dip(window, 14), 0, Dip(window, 42), m_header}, Dip(window, 19), t.muted, t.accent);
-        canvas.Fill(RECT{1, m_header - 1, area.width - 1, m_header}, t.line);
+        canvas.Fill(RECT{1, m_header - 1, area.width - 1, m_header}, m_glass ? Mix(Paper(), t.text, 0.2) : t.line);
     }
 
     void OnPaintList(wxPaintEvent&)
@@ -263,11 +286,19 @@ private:
         const HWND window = static_cast<HWND>(GetHandle());
         const wxRect area(m_list->GetClientSize());
         Canvas canvas(paint, area, Paper());
+        if (m_glass)
+            canvas.Backdrop(m_glass->Dc(), -m_list->GetPosition().x, -m_list->GetPosition().y);
         if (m_shown.empty()) {
             canvas.Text("Nothing matches. Try part of a command or file name.", RECT{Dip(window, 18), 0, area.width, m_rowHeight + Dip(window, 8)},
                         FontOf(UiFont(window)), t.muted, DT_SINGLELINE | DT_VCENTER);
             return;
         }
+        const int margin = Dip(window, 5), offset = Dip(window, 4);
+        m_mark.Go((m_selected - m_top) * m_rowHeight + offset);
+        const int mark = static_cast<int>(std::lround(m_mark.Value()));
+        canvas.Box(RECT{margin, mark, area.width - margin, mark + m_rowHeight}, CurrentLook().Radius(), t.selection, wxColour(), m_glass ? 205 : 255);
+        if (m_mark.Moving())
+            m_clock.StartOnce(12);
         for (int row = 0; row < Rows && m_top + row < static_cast<int>(m_shown.size()); ++row) {
             const int index = m_top + row;
             const Entry& entry = m_all[m_shown[index]];
@@ -275,8 +306,6 @@ private:
             const RECT line{Dip(window, 5), y, area.width - Dip(window, 5), y + m_rowHeight};
             const bool selected = index == m_selected;
             const wxColour face = selected ? t.selection : Paper();
-            if (selected)
-                canvas.Box(line, CurrentLook().Radius(), face);
             const wxColour ink = entry.enabled ? t.text : t.muted;
             canvas.Icon(entry.icon, RECT{line.left + Dip(window, 8), y, line.left + Dip(window, 34), line.bottom}, Dip(window, 17), ink, entry.enabled ? t.accent : ink);
             const HFONT font = FontOf(UiFont(window)), small = FontOf(UiFont(window, 0.9));
@@ -300,6 +329,9 @@ private:
     std::vector<size_t> m_shown;
     wxTextCtrl* m_input;
     wxWindow* m_list;
+    std::unique_ptr<Glass> m_glass;
+    Tween m_mark;
+    wxTimer m_clock;
     int m_rowHeight = 0, m_header = 0, m_top = 0, m_selected = 0;
     bool m_closing = false;
 };
@@ -313,6 +345,7 @@ void ShowPalette(const std::function<void(const wxString&)>& pickTheme)
         return;
     }
     auto* palette = new Palette(Manager::Get()->GetAppFrame(), pickTheme);
+    palette->Prepare();
     palette->Show();
     palette->FocusInput();
 }

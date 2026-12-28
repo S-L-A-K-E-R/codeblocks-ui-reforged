@@ -2,6 +2,7 @@
 #include "studio.h"
 #include "board.h"
 #include "gallery.h"
+#include "glass.h"
 #include "maker.h"
 #include "native.h"
 #include <wx/choicdlg.h>
@@ -13,6 +14,7 @@
 #include <wx/fontenum.h>
 #include <wx/utils.h>
 #include <algorithm>
+#include <cmath>
 
 namespace reforged {
 
@@ -22,7 +24,7 @@ constexpr int Columns = 4, Rows = 3;
 
 class Studio : public Board {
 public:
-    enum Tab { Themes, Appearance, Community };
+    enum Tab { Themes, Appearance, Effects, Community };
     enum { EditColours = wxID_HIGHEST + 1 };
 
     Studio(wxWindow* parent, const std::function<void()>& changed) : Board(parent, "Theme studio", wxSize(800, 588)), m_changed(changed)
@@ -38,6 +40,8 @@ public:
             Studio* m_studio;
         };
         Surface()->SetDropTarget(new Files(this));
+        m_demo.Jump(1);
+        Appear(static_cast<HWND>(GetHandle()));
         Show(Reveal(CurrentLook().theme));
     }
 
@@ -80,6 +84,8 @@ private:
             return;
         EndTrial();
         m_tab = tab;
+        if (tab == Effects)
+            m_demo.Play(0, 1);
         m_firstRow = 0;
         if (tab == Themes)
             m_firstRow = Reveal(CurrentLook().theme);
@@ -252,9 +258,9 @@ private:
         if (event.ControlDown() && key == 'V')
             return Paste();
         if (key == WXK_TAB)
-            return Open(static_cast<Tab>((m_tab + (event.ShiftDown() ? 2 : 1)) % 3));
+            return Open(static_cast<Tab>((m_tab + (event.ShiftDown() ? 3 : 1)) % 4));
         const int step = key == WXK_LEFT ? -1 : key == WXK_RIGHT ? 1 : key == WXK_UP ? -Columns : key == WXK_DOWN ? Columns : 0;
-        if (!step || m_tab == Appearance)
+        if (!step || m_tab == Appearance || m_tab == Effects)
             return event.Skip();
         const auto& themes = Shown();
         const auto at = std::find_if(themes.begin(), themes.end(), [](const Theme& theme) { return theme.id == CurrentLook().theme; });
@@ -392,12 +398,114 @@ private:
         });
     }
 
+    /// Nothing on the main window depends on these settings, so there is nothing to apply.
+    void Tune(const std::function<void(Look&)>& edit)
+    {
+        edit(CurrentLook());
+        CurrentLook().Save();
+        Repaint();
+    }
+
+    void Demonstrate()
+    {
+        m_demo.Play(0, 1);
+        Repaint();
+    }
+
+    /// A piece of code with a menu over it, made just like the real ones.
+    void DrawSample(Canvas& canvas, const wxRect& scene)
+    {
+        const Theme& t = Current();
+        const Look& look = CurrentLook();
+        const RECT area = ToRect(scene);
+        canvas.Box(area, look.Radius(), t.editor, t.line);
+        const wxColour inks[] = {t.keyword, t.function, t.string, t.type, t.number, t.comment};
+        const int widths[] = {5, 9, 3, 12, 7, 4, 10, 6, 8, 14, 5, 7, 11, 4, 9, 6};
+        for (int row = 0, n = 0; row < 11; ++row) {
+            int x = scene.x + D(16) + (row % 4) * D(14);
+            for (int part = 0; part < 3 + row % 2; ++part, ++n) {
+                const int wide = D(7) * widths[n % 16];
+                if (x + wide < scene.GetRight() - D(8))
+                    canvas.Box(RECT{x, scene.y + D(14) + row * D(17), x + wide, scene.y + D(22) + row * D(17)}, look.corners == Look::Sharp ? 0 : D(4), inks[(n * 5 + row) % 6]);
+                x += wide + D(9);
+            }
+        }
+
+        const wxSize menu(D(216), D(138));
+        const RECT place{scene.x + D(58), scene.y + D(30), scene.x + D(58) + menu.x, scene.y + D(30) + menu.y};
+        const wxColour paper = Mix(t.panel, t.raised, 0.45);
+        const HDC dc = CreateCompatibleDC(canvas.Dc());
+        const HBITMAP picture = NewPicture(menu.x, menu.y, nullptr);
+        const HGDIOBJ old = SelectObject(dc, picture);
+        {
+            Canvas sheet(dc, RECT{0, 0, menu.x, menu.y}, paper);
+            if (look.glass)
+                sheet.Backdrop(Glass(canvas.Dc(), place, area, paper, look.Radius() ? look.Radius() + D(3) : 0, static_cast<HWND>(GetHandle())).Dc(), 0, 0);
+            else
+                sheet.Box(RECT{0, 0, menu.x, menu.y}, 0, paper, Mix(t.line, t.muted, 0.25));
+            const struct { const char *icon, *label, *keys; } rows[] = {{"build", "Build", "Ctrl+F9"}, {"run", "Run", "Ctrl+F10"}, {"debug", "Debug", "F8"}, {"palette", "Theme", ""}};
+            for (int i = 0; i < 4; ++i) {
+                const RECT line{D(5), D(7) + i * D(31), menu.x - D(5), D(7) + i * D(31) + D(30)};
+                if (i == 1)
+                    sheet.Box(line, look.Radius(), t.selection, wxColour(), look.glass ? 205 : 255);
+                sheet.Icon(rows[i].icon, RECT{line.left + D(6), line.top, line.left + D(30), line.bottom}, D(16), t.text, t.accent);
+                sheet.Text(rows[i].label, RECT{line.left + D(38), line.top, line.right, line.bottom}, Font(), t.text, DT_SINGLELINE | DT_VCENTER);
+                sheet.Text(rows[i].keys, RECT{line.left, line.top, line.right - D(10), line.bottom}, Font(), t.muted, DT_SINGLELINE | DT_VCENTER | DT_RIGHT);
+            }
+        }
+        const double way = Follow(m_demo);
+        const int shift = static_cast<int>(std::lround((way - 1) * (look.motion == Look::Fade ? 0 : look.motion == Look::Spring ? D(26) : D(14))));
+        const BLENDFUNCTION blend{AC_SRC_OVER, 0, static_cast<BYTE>(std::lround(255 * std::max(0.0, std::min(1.0, way)))), 0};
+        GdiAlphaBlend(canvas.Dc(), place.left, place.top + shift, menu.x, menu.y, dc, 0, 0, menu.x, menu.y, blend);
+        SelectObject(dc, old);
+        DeleteObject(picture);
+        DeleteDC(dc);
+    }
+
+    void DrawEffects(Canvas& canvas, const wxSize& size, int y)
+    {
+        const Theme& t = Current();
+        const Look& look = CurrentLook();
+        const int margin = D(26), gap = D(22), half = (size.x - 2 * margin - gap) / 2, second = margin + half + gap;
+        const wxRect scene(second, y, half, D(202));
+        DrawSample(canvas, scene);
+
+        Switch(canvas, margin - D(8), y - D(4), half, "Liquid glass", "For all menus and the command palette", look.glass, [this] { Tune([](Look& l) { l.glass = !l.glass; }); });
+        const auto slider = [&](int row, const char* label, int Look::*part) {
+            Slider(canvas, margin, y + D(46) + row * D(36), half, label, look.*part, look.glass, [this, part](int value) { Tune([&](Look& l) { l.*part = value; }); });
+        };
+        slider(0, "Transparency", &Look::glassClear);
+        slider(1, "Frost", &Look::glassBlur);
+        slider(2, "Bent edges", &Look::glassBend);
+        canvas.Text("Text stays readable: bright spots behind a menu are toned down.", RECT{margin, y + D(160), margin + half, y + D(200)}, Font(0.9), t.muted, DT_WORDBREAK | DT_NOPREFIX);
+
+        y += D(220);
+        canvas.Fill(RECT{margin, y, size.x - margin, y + 1}, t.line);
+        y += D(14);
+        const bool allowed = WindowsAnimates();
+        Label(canvas, "Animation", margin, y);
+        Segments(canvas, margin + D(108), y, {"Fade", "Glide", "Spring"}, look.motion, [this](int i) { Tune([i](Look& l) { l.motion = i; }); Demonstrate(); });
+        canvas.Text(allowed ? "How things arrive. Pick a speed for each, or switch it off." : "Animations are switched off in the Windows settings.",
+                    RECT{second, y, size.x - margin, y + D(30)}, Font(0.9), allowed ? t.muted : Readable(t.yellow, t.panel), DT_SINGLELINE | DT_VCENTER | DT_END_ELLIPSIS);
+        const auto speed = [&](int left, int top, const char* label, int Look::*part) {
+            Label(canvas, label, left, top);
+            // The first label carries the name, so that each row slides on its own.
+            m_row = label;
+            Segments(canvas, left + D(108), top, {"Off", "Quick", "Normal", "Slow"}, look.*part, [this, part](int i) { Tune([&](Look& l) { l.*part = i; }); if (part == &Look::menuSpeed) Demonstrate(); });
+            m_row.clear();
+        };
+        speed(margin, y + D(40), "Menus", &Look::menuSpeed);
+        speed(second, y + D(40), "Windows", &Look::windowSpeed);
+        speed(margin, y + D(80), "Panels, themes", &Look::panelSpeed);
+        speed(second, y + D(80), "Controls", &Look::controlSpeed);
+    }
+
     void Draw(Canvas& canvas, const wxSize& size) override
     {
         const Theme& t = Current();
         const int margin = D(26), top = D(136), bottom = size.y - D(48);
         Header(canvas, size, t.name, t.author.empty() ? t.tagline : t.tagline + ", by " + t.author);
-        Segments(canvas, margin, D(84), {"Themes", "Appearance", "Community"}, m_tab, [this](int i) { Open(static_cast<Tab>(i)); });
+        Segments(canvas, margin, D(84), {"Themes", "Appearance", "Effects", "Community"}, m_tab, [this](int i) { Open(static_cast<Tab>(i)); });
 
         int x = margin;
         if (m_tab == Themes) {
@@ -414,6 +522,9 @@ private:
                 wxLaunchDefaultApplication(Library::Get().UserFolder());
             });
             Button(canvas, x, bottom, "Reload files", true, [this] { Library::Get().Load(); Change([](Look&) {}); });
+        } else if (m_tab == Effects) {
+            DrawEffects(canvas, size, top);
+            Button(canvas, x, bottom, "Play again", Duration(Motion::Menus) != 0, [this] { Demonstrate(); });
         } else {
             const Gallery& gallery = Gallery::Get();
             const RECT middle{margin, top, size.x - margin, bottom - D(20)};
@@ -434,6 +545,7 @@ private:
     Tab m_tab = Themes;
     int m_firstRow = 0;
     bool m_trial = false;
+    Tween m_demo{Motion::Menus};
     Look m_before;
 };
 

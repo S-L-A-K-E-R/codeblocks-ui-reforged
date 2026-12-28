@@ -70,6 +70,7 @@ public:
         m_apply.Bind(wxEVT_TIMER, [this](wxTimerEvent&) { Apply(); });
         const wxRect frame = parent->GetScreenRect();
         SetPosition(wxPoint(std::max(frame.x, frame.GetRight() - GetSize().x - D(28)), std::max(frame.y, std::min(frame.y + D(84), frame.GetBottom() - GetSize().y))));
+        Appear(static_cast<HWND>(GetHandle()));
         Pick(7);   // the accent: the one people come for
         Apply();
     }

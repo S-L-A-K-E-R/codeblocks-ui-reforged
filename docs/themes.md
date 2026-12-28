@@ -17,7 +17,7 @@ Editing a built-in theme makes a copy, so you can't break anything.
 | | |
 | --- | --- |
 | **Share** | Offers your theme to the [community gallery](../community/README.md) on GitHub |
-| **Export** | Writes a `.theme` file, or a `.zip` with your icons, corners and sizes too |
+| **Export** | Writes a `.theme` file, or a `.zip` with your icons, corners, sizes and effects too |
 | **Import** | Takes in such files. You can also drop them on the studio |
 | `Ctrl+C`, `Ctrl+V` | Copy the theme as text, for a chat or forum, and paste one |
 

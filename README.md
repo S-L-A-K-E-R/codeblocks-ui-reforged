@@ -46,6 +46,12 @@ Download `UIReforged.cbplugin`, open **Plugins > Manage plugins > Install new**,
 
 <img src="docs/media/colour-editor.webp" width="900" alt="Making a new theme in the colour editor">
 
+**Liquid glass.** Menus and the command palette are frosted glass that bends the light at its edges. Set the transparency, the frost and the bend, or switch it off. Text stays readable: bright spots behind a menu are toned down.
+
+<img src="docs/media/effects.webp" width="900" alt="Glass menus, and the sliders that shape them">
+
+**Quick, smooth motion.** Menus, windows, panels and theme changes arrive with a short curve instead of a jump. Choose Fade, Glide or Spring, and a speed for each kind, or none at all. If animations are off in Windows, they are off here too.
+
 **Community gallery.** Try on themes that other people made, keep the ones you like, and offer yours to everyone in a few clicks.
 
 <img src="docs/media/community.webp" width="900" alt="Trying on themes from the community gallery">
@@ -81,7 +87,7 @@ Run the installer again and choose **Remove**, or use the Windows app list. Your
 
 ## Status
 
-This is version 0.2. It was developed and tested with Code::Blocks 25.03 built from its official source, running under Wine; every picture here was recorded there. It has not yet been tried widely on real Windows machines, so [reports](https://github.com/S-L-A-K-E-R/codeblocks-ui-reforged/issues) with your Windows version and a screenshot are very welcome.
+This is version 0.3. It was developed and tested with Code::Blocks 25.03 built from its official source, running under Wine; every picture here was recorded there. It has not yet been tried widely on real Windows machines, so [reports](https://github.com/S-L-A-K-E-R/codeblocks-ui-reforged/issues) with your Windows version and a screenshot are very welcome.
 
 If Code::Blocks doesn't finish starting, the plugin stays off the next time, so you can always get back in.
 

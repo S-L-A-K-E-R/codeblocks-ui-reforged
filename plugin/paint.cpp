@@ -180,6 +180,12 @@ void Canvas::Fill(const RECT& r, const wxColour& colour)
     ExtTextOutW(m_dc, 0, 0, ETO_OPAQUE, &r, L"", 0, nullptr);
 }
 
+void Canvas::Backdrop(HDC picture, int x, int y)
+{
+    m_g->Flush(Gdiplus::FlushIntentionSync);
+    BitBlt(m_dc, m_area.left, m_area.top, m_area.right - m_area.left, m_area.bottom - m_area.top, picture, m_area.left - x, m_area.top - y, SRCCOPY);
+}
+
 void Canvas::Box(const RECT& r, double radius, const wxColour& fill, const wxColour& border, int alpha)
 {
     if (r.right <= r.left || r.bottom <= r.top)

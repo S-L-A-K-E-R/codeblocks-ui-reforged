@@ -35,6 +35,8 @@ public:
 
     HDC Dc() const { return m_dc; }
     void Fill(const RECT& r, const wxColour& colour);
+    /// Covers the canvas with a picture; `x` and `y` are where its corner lies on the target.
+    void Backdrop(HDC picture, int x, int y);
     void Box(const RECT& r, double radius, const wxColour& fill, const wxColour& border = wxColour(), int alpha = 255);
     void Line(double x1, double y1, double x2, double y2, const wxColour& colour, double width = 1);
     void Dot(double x, double y, double radius, const wxColour& colour);

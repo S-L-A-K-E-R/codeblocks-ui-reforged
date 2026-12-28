@@ -259,6 +259,7 @@ EXPORTS
     _ZN6wxMenu4InitEv
     _ZN6wxMenu8DoAppendEP10wxMenuItem
     _ZN6wxMenuD1Ev
+    _ZN6wxRect7InflateEii
     _ZN7wxBrushD1Ev
     _ZN7wxEventC2ERKS_
     _ZN7wxEventC2Eii

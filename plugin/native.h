@@ -43,6 +43,8 @@ std::string IconForStockId(const std::string& stockId);
 // dialogs.cpp
 void AdoptPage(HWND window);     ///< Recolours an HTML panel whenever its text has changed.
 void AdoptDialog(HWND window);   ///< Once per dialog, right before it shows.
+/// Lets a new window fade in once it is shown, if it turns out to be a dialog.
+void GreetDialog(HWND window);
 
 // menus.cpp
 bool HandleMenuMessage(HWND window, UINT message, WPARAM wParam, LPARAM lParam, LRESULT& result);

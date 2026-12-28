@@ -1,6 +1,7 @@
 // Code::Blocks' own dialogs hard-code a few colours and use large 3D pictures in the settings
 // windows. Both are replaced when a dialog opens.
 #include "sdk.h"
+#include "motion.h"
 #include "native.h"
 #include "paint.h"
 #include "theme.h"
@@ -129,6 +130,27 @@ void AdoptDialog(HWND window)
     auto* dialog = dynamic_cast<wxDialog*>(wxFindWinFromHandle(window));
     if (dialog)
         Adopt(dialog);
+}
+
+namespace {
+
+LRESULT CALLBACK GreetProc(HWND window, UINT message, WPARAM wParam, LPARAM lParam, UINT_PTR id, DWORD_PTR)
+{
+    if (message == WM_SHOWWINDOW && wParam && !lParam && dynamic_cast<wxDialog*>(wxFindWinFromHandle(window)))
+        Appear(window);   // not on the screen yet
+    if (message == WM_NCDESTROY)
+        RemoveWindowSubclass(window, GreetProc, id);
+    return DefSubclassProc(window, message, wParam, lParam);
+}
+
+} // namespace
+
+void GreetDialog(HWND window)
+{
+    wchar_t name[8] = L"";
+    GetClassNameW(window, name, 8);
+    if ((wcsncmp(name, L"wx", 2) == 0 || wcscmp(name, L"#32770") == 0) && !(GetWindowLongW(window, GWL_STYLE) & WS_CHILD))
+        SetWindowSubclass(window, GreetProc, 0xC4B8, 0);
 }
 
 } // namespace reforged

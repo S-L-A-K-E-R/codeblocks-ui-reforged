@@ -1,6 +1,8 @@
 // Popup menus. While a menu is open its items are owner-drawn; the moment it closes they are
 // put back exactly as they were, so nobody else ever sees the difference.
 #include "sdk.h"
+#include "glass.h"
+#include "motion.h"
 #include "native.h"
 #include "paint.h"
 #include "theme.h"
@@ -22,6 +24,12 @@ struct Item {
     std::wstring raw;
 };
 std::map<HMENU, std::vector<std::unique_ptr<Item>>> g_open;
+struct Pane {
+    std::unique_ptr<Glass> glass;
+    int border = -1;   ///< Width of the frame around the items; unknown until Windows has laid out the menu.
+};
+std::map<HMENU, Pane> g_glass;   ///< One for each menu on the screen.
+constexpr UINT MenuId = 0xC4B2;
 
 wxColour MenuPaper() { return Mix(Current().panel, Current().raised, 0.45); }
 int RowHeight(HWND window) { return Dip(window, CurrentLook().compact ? 22 : 27); }
@@ -51,6 +59,13 @@ void Restore(HMENU menu)
         }
     }
     g_open.erase(it);
+    if (g_glass.count(menu)) {   // its brush goes with it
+        MENUINFO style{sizeof style};
+        style.fMask = MIM_BACKGROUND;
+        style.hbrBack = BrushFor(MenuPaper());
+        SetMenuInfo(menu, &style);
+        g_glass.erase(menu);
+    }
 }
 
 wxMenuItem* FindItem(int id)
@@ -67,16 +82,20 @@ void Draw(const DRAWITEMSTRUCT& draw, const Item& item, HWND window)
     const wxColour paper = MenuPaper();
     {
         Canvas canvas(draw.hDC, row, paper);
+        const auto glass = g_glass.find(reinterpret_cast<HMENU>(draw.hwndItem));
+        const bool clear = glass != g_glass.end();
+        if (clear)
+            canvas.Backdrop(glass->second.glass->Dc(), -std::max(0, glass->second.border), -std::max(0, glass->second.border));
         if (item.type & MFT_SEPARATOR) {
             const double y = (row.top + row.bottom) / 2 + 0.5;
-            canvas.Line(row.left + Dip(window, 10), y, row.right - Dip(window, 10), y, t.line);
+            canvas.Line(row.left + Dip(window, 10), y, row.right - Dip(window, 10), y, clear ? Mix(paper, t.text, 0.22) : t.line);
         } else {
             const bool enabled = !(draw.itemState & (ODS_GRAYED | ODS_DISABLED));
             const bool hot = draw.itemState & ODS_SELECTED;
             wxColour face = paper;
             if (hot && enabled) {
                 face = t.selection;
-                canvas.Box(Inset(row, Dip(window, 4), 1), CurrentLook().Radius(), face);
+                canvas.Box(Inset(row, Dip(window, 4), 1), CurrentLook().Radius(), face, wxColour(), clear ? 205 : 255);
             }
             const wxColour ink = enabled ? t.text : Mix(t.muted, paper, 0.4);
             const int icon = Dip(window, 16);
@@ -117,7 +136,58 @@ LRESULT CALLBACK MenuWindowProc(HWND window, UINT message, WPARAM wParam, LPARAM
 {
     if (message == WM_NCDESTROY)
         RemoveWindowSubclass(window, MenuWindowProc, id);
+    const auto menuOf = [window] { return reinterpret_cast<HMENU>(SendMessageW(window, MN_GETHMENU, 0, 0)); };
+    const auto* place = message == WM_WINDOWPOSCHANGING || message == WM_WINDOWPOSCHANGED ? reinterpret_cast<const WINDOWPOS*>(lParam) : nullptr;
+    const bool shows = place && (place->flags & SWP_SHOWWINDOW);
+
+    if (message == WM_WINDOWPOSCHANGING && shows) {
+        // The last moment at which the screen still shows what the menu is about to cover.
+        const HMENU menu = menuOf();
+        RECT area;
+        GetWindowRect(window, &area);
+        if (!(place->flags & SWP_NOSIZE)) {
+            area.right = area.left + place->cx;
+            area.bottom = area.top + place->cy;
+        }
+        if (!(place->flags & SWP_NOMOVE))
+            OffsetRect(&area, place->x - area.left, place->y - area.top);
+        g_glass.erase(menu);
+        if (g_open.count(menu) && CurrentLook().glass && !IsRectEmpty(&area)) {
+            g_glass[menu].glass.reset(Glass::BehindWindow(area, MenuPaper(), CurrentLook().Radius() ? CurrentLook().Radius() + Dip(window, 3) : 0, window));
+        }
+    } else if (message == WM_WINDOWPOSCHANGING && (place->flags & SWP_HIDEWINDOW)) {
+        Vanish(window, Motion::Menus);
+    }
+
+    if (message == WM_NCPAINT || message == WM_ERASEBKGND || message == WM_PRINT || message == WM_PAINT) {
+        const auto pane = g_glass.find(menuOf());
+        if (pane != g_glass.end() && pane->second.border < 0) {
+            RECT area;
+            POINT origin{0, 0};
+            GetWindowRect(window, &area);
+            ClientToScreen(window, &origin);
+            const int border = pane->second.border = std::max(0L, std::min(12L, origin.x - area.left));
+            MENUINFO style{sizeof style};
+            style.fMask = MIM_BACKGROUND;
+            style.hbrBack = pane->second.glass->Brush(border, border);
+            SetMenuInfo(pane->first, &style);
+        }
+    }
     const LRESULT result = DefSubclassProc(window, message, wParam, lParam);
+    if (message == WM_PAINT || (message == WM_PRINT && (lParam & PRF_CLIENT))) {
+        // Without a frame of its own (Wine), the menu has just drawn one over its contents.
+        const auto pane = g_glass.find(menuOf());
+        if (pane != g_glass.end() && pane->second.border == 0) {
+            const Glass& glass = *pane->second.glass;
+            const HDC dc = message == WM_PRINT ? reinterpret_cast<HDC>(wParam) : GetDC(window);
+            const int saved = SaveDC(dc);
+            ExcludeClipRect(dc, 3, 3, glass.Width() - 3, glass.Height() - 3);
+            BitBlt(dc, 0, 0, glass.Width(), glass.Height(), glass.Dc(), 0, 0, SRCCOPY);
+            RestoreDC(dc, saved);
+            if (message == WM_PAINT)
+                ReleaseDC(window, dc);
+        }
+    }
     if (message == WM_NCPAINT || (message == WM_PRINT && (lParam & PRF_NONCLIENT))) {
         RECT r;
         POINT origin{0, 0};
@@ -129,12 +199,22 @@ LRESULT CALLBACK MenuWindowProc(HWND window, UINT message, WPARAM wParam, LPARAM
             HDC dc = message == WM_PRINT ? reinterpret_cast<HDC>(wParam) : GetWindowDC(window);
             const int saved = SaveDC(dc);
             ExcludeClipRect(dc, border, border, r.right - border, r.bottom - border);
-            FillRect(dc, &r, BrushFor(MenuPaper()));
-            FrameRect(dc, &r, BrushFor(Mix(Current().line, Current().muted, 0.25)));
+            const auto glass = g_glass.find(menuOf());
+            if (glass != g_glass.end()) {
+                BitBlt(dc, 0, 0, r.right, r.bottom, glass->second.glass->Dc(), 0, 0, SRCCOPY);
+            } else {
+                FillRect(dc, &r, BrushFor(MenuPaper()));
+                FrameRect(dc, &r, BrushFor(Mix(Current().line, Current().muted, 0.25)));
+            }
             RestoreDC(dc, saved);
             if (message == WM_NCPAINT)
                 ReleaseDC(window, dc);
         }
+    }
+    if (message == WM_WINDOWPOSCHANGED && shows) {
+        const auto glass = g_glass.find(menuOf());
+        if (glass != g_glass.end())
+            Unfold(window, *glass->second.glass);
     }
     return result;
 }
@@ -146,7 +226,7 @@ void AttachMenuWindow(HWND window)
     wchar_t name[16] = L"";
     GetClassNameW(window, name, 16);
     if (lstrcmpW(name, L"#32768") == 0)
-        SetWindowSubclass(window, MenuWindowProc, 0xC4B2, 0);
+        SetWindowSubclass(window, MenuWindowProc, MenuId, 0);
 }
 
 void DetachMenuWindows()
@@ -155,7 +235,7 @@ void DetachMenuWindows()
         Restore(g_open.begin()->first);
     // Windows keeps one popup window per thread around for reuse.
     EnumThreadWindows(GetCurrentThreadId(), [](HWND window, LPARAM) -> BOOL {
-        RemoveWindowSubclass(window, MenuWindowProc, 0xC4B2);
+        RemoveWindowSubclass(window, MenuWindowProc, MenuId);
         return TRUE;
     }, 0);
 }

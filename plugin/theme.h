@@ -66,6 +66,14 @@ struct Look {
     bool ownIcons = true;       ///< Use the icons in the user's folder.
     int rail = Left;            ///< Side of the activity rail.
 
+    bool glass = true;          ///< Menus and the command palette are made of glass.
+    int glassClear = 55;        ///< How much shines through, in percent.
+    int glassBlur = 45;         ///< How frosted it is, in percent.
+    int glassBend = 60;         ///< How much the edges bend the light, in percent.
+    enum Style { Fade = 0, Glide = 1, Spring = 2 };
+    int motion = Glide;
+    int menuSpeed = 1, windowSpeed = 2, panelSpeed = 2, controlSpeed = 2;   ///< 0 off, 1 quick, 2 normal, 3 slow.
+
     void Load();
     void Save() const;
     int Radius() const { return corners == Sharp ? 0 : corners == Soft ? 5 : 9; }

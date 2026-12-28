@@ -1,6 +1,9 @@
 #include "sdk.h"
 #include "shell.h"
 #include "art.h"
+#include "motion.h"
+#include <wx/timer.h>
+#include <cmath>
 #include "native.h"
 #include "paint.h"
 #include "theme.h"
@@ -380,7 +383,7 @@ private:
             m_rootMenu = menu;
             const HHOOK hook = SetWindowsHookExW(WH_MSGFILTER, MenuFilter, nullptr, GetCurrentThreadId());
             const wxPoint at = ClientToScreen(wxPoint(item->place.left, item->place.bottom + Dip(Handle(this), 2)));
-            TrackPopupMenuEx(menu, TPM_LEFTALIGN | TPM_TOPALIGN | TPM_LEFTBUTTON, at.x, at.y, Handle(m_frame), nullptr);
+            TrackPopupMenuEx(menu, TPM_NOANIMATION | TPM_LEFTALIGN | TPM_TOPALIGN | TPM_LEFTBUTTON, at.x, at.y, Handle(m_frame), nullptr);
             UnhookWindowsHookEx(hook);
             index = m_nextMenu;
         }
@@ -395,7 +398,7 @@ private:
         const HMENU popup = CreatePopupMenu();
         for (size_t i = m_firstHidden; i < bar->GetMenuCount(); ++i)
             AppendMenuW(popup, MF_POPUP | MF_STRING, reinterpret_cast<UINT_PTR>(bar->GetMenu(i)->GetHMenu()), bar->GetMenuLabel(i).wc_str());
-        TrackPopupMenuEx(popup, TPM_LEFTALIGN | TPM_TOPALIGN, at.x, at.y, Handle(m_frame), nullptr);
+        TrackPopupMenuEx(popup, TPM_NOANIMATION | TPM_LEFTALIGN | TPM_TOPALIGN, at.x, at.y, Handle(m_frame), nullptr);
         while (GetMenuItemCount(popup) > 0)
             RemoveMenu(popup, 0, MF_BYPOSITION);   // the submenus still belong to the menu bar
         DestroyMenu(popup);
@@ -574,6 +577,7 @@ public:
         Bind(wxEVT_LEAVE_WINDOW, [this](wxMouseEvent&) { SetHot(-1); });
         Bind(wxEVT_LEFT_DOWN, &ActivityRail::OnClick, this);
         Bind(wxEVT_LEFT_DCLICK, &ActivityRail::OnClick, this);
+        m_clock.Bind(wxEVT_TIMER, [this](wxTimerEvent&) { Refresh(); });
     }
     int Width() const { return Dip(Handle(this), CurrentLook().compact ? 42 : 50); }
 
@@ -642,6 +646,7 @@ private:
         Canvas canvas(paint, area, t.chrome);
         Arrange();
         const int size = Dip(window, CurrentLook().compact ? 19 : 22);
+        const Item* page = nullptr;
         for (size_t i = 0; i < m_items.size(); ++i) {
             const Item& item = m_items[i];
             const bool hot = static_cast<int>(i) == m_hot;
@@ -654,9 +659,21 @@ private:
             canvas.Icon(item.icon, cell, size, ink, item.active || hot ? t.ChromeAccent() : ink);
             if (item.active) {
                 const int bar = std::max(2, Dip(window, 3)), inset = Dip(window, 10);
+                if (item.type == Page) {   // slides from page to page
+                    page = &item;
+                    continue;
+                }
                 const int left = CurrentLook().rail == Look::Right ? area.width - bar : 0;
                 canvas.Box(RECT{left, cell.top + inset, left + bar, cell.bottom - inset}, CurrentLook().corners == Look::Sharp ? 0 : 1.5, t.ChromeAccent());
             }
+        }
+        if (page) {
+            const int bar = std::max(2, Dip(window, 3)), inset = Dip(window, 10), left = CurrentLook().rail == Look::Right ? area.width - bar : 0;
+            m_mark.Go(page->place.y);
+            const int top = static_cast<int>(std::lround(m_mark.Value())) + inset;
+            canvas.Box(RECT{left, top, left + bar, top + page->place.height - 2 * inset}, CurrentLook().corners == Look::Sharp ? 0 : 1.5, t.ChromeAccent());
+            if (m_mark.Moving())
+                m_clock.StartOnce(12);
         }
     }
 
@@ -687,15 +704,19 @@ private:
         switch (item.type) {
             case Page: {
                 wxAuiPaneInfo& pane = Docking()->GetPane("ManagementPane");
+                Dissolve change(Handle(Frame()), Motion::Panels);
                 pane.Show(!item.active);
                 SideBook()->SetSelection(item.page);
                 Docking()->Update();
+                RedrawWindow(Handle(Frame()), nullptr, nullptr, RDW_UPDATENOW | RDW_ALLCHILDREN);
                 break;
             }
             case Logs: {
                 wxAuiPaneInfo& pane = Docking()->GetPane("MessagesPane");
+                Dissolve change(Handle(Frame()), Motion::Panels);
                 pane.Show(!pane.IsShown());
                 Docking()->Update();
+                RedrawWindow(Handle(Frame()), nullptr, nullptr, RDW_UPDATENOW | RDW_ALLCHILDREN);
                 break;
             }
             case FindInFiles: RunCommand("idSearchFindInFiles"); break;
@@ -705,7 +726,7 @@ private:
                 if (!known)
                     break;
                 const wxPoint at = ClientToScreen(wxPoint(item.place.GetRight() + Dip(Handle(this), 6), item.place.GetBottom()));
-                TrackPopupMenuEx(static_cast<HMENU>(known->GetMenu()->GetHMenu()), TPM_LEFTALIGN | TPM_BOTTOMALIGN, at.x, at.y, Handle(Frame()), nullptr);
+                TrackPopupMenuEx(static_cast<HMENU>(known->GetMenu()->GetHMenu()), TPM_NOANIMATION | TPM_LEFTALIGN | TPM_BOTTOMALIGN, at.x, at.y, Handle(Frame()), nullptr);
                 break;
             }
         }
@@ -715,6 +736,8 @@ private:
     std::vector<Item> m_items;
     wxString m_signature;
     int m_hot = -1;
+    Tween m_mark;
+    wxTimer m_clock;
 };
 
 // ================================================================ welcome page
