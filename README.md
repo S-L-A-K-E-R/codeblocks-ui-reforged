@@ -46,7 +46,7 @@ Download `UIReforged.cbplugin`, open **Plugins > Manage plugins > Install new**,
 
 <img src="docs/media/colour-editor.webp" width="900" alt="Making a new theme in the colour editor">
 
-**Community gallery.** Try on themes that other people made, keep the ones you like, and share yours without leaving the studio.
+**Community gallery.** Try on themes that other people made, keep the ones you like, and offer yours to everyone in a few clicks.
 
 <img src="docs/media/community.webp" width="900" alt="Trying on themes from the community gallery">
 
@@ -56,7 +56,7 @@ Download `UIReforged.cbplugin`, open **Plugins > Manage plugins > Install new**,
 
 **A calmer window.** One top bar holds the menus, the search box, the build target and the run buttons. A rail on the left switches between projects, symbols, files, search and logs. A new start page lists your recent work.
 
-<img src="docs/media/welcome.webp" width="900" alt="The new start page in the Citron theme">
+<img src="docs/media/welcome.webp" width="900" alt="The new start page in the Cinder theme">
 
 **84 new icons**, drawn for this project, that follow the theme.
 
