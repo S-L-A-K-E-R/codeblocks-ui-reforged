@@ -1,0 +1,37 @@
+# Cassini - part of UI Reforged for Code::Blocks. Copy this file, rename it, change the colours: done.
+[theme]
+name    = Cassini
+author  = UI Reforged
+tagline = Sand rings, long evenings
+kind    = light
+order   = 10
+
+[ui]
+chrome       = #ebe0cd
+panel        = #f5ecdc
+editor       = #fbf5e9
+raised       = #e2d4bb
+line         = #d4c4a6
+text         = #3a2f22
+muted        = #76664e
+accent       = #a8481c
+on_accent    = #ffffff
+selection    = #f0d5a8
+
+[signals]
+red          = #b5352a
+green        = #56741f
+yellow       = #8d6300
+blue         = #2f6791
+
+[syntax]
+comment      = #7d6e55
+doc          = #677245
+keyword      = #a8481c
+type         = #1f6f70
+string       = #56741f
+character    = #6d7420
+number       = #8a3f7c
+preprocessor = #8d5a00
+operator     = #5a4a36
+function     = #2f5f8f

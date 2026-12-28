@@ -1,0 +1,36 @@
+# Comet - a community theme for UI Reforged.
+[theme]
+name    = Comet
+author  = UI Reforged
+tagline = Violet night, bright tail
+kind    = dark
+
+[ui]
+chrome       = #17131f
+panel        = #1d1828
+editor       = #221d2f
+raised       = #332c45
+line         = #3d3552
+text         = #e2dcf0
+muted        = #a095b8
+accent       = #b48cff
+on_accent    = #160f26
+selection    = #47396b
+
+[signals]
+red          = #ff7d95
+green        = #7fd6a0
+yellow       = #e8c26a
+blue         = #86b4ff
+
+[syntax]
+comment      = #9086a8
+doc          = #9aa3b5
+keyword      = #c79bff
+type         = #7fd3e0
+string       = #f5b88a
+character    = #f0c8a0
+number       = #8fc7ff
+preprocessor = #e59ad6
+operator     = #c9c0dc
+function     = #9fb8ff

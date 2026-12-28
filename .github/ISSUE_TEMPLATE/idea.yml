@@ -1,0 +1,9 @@
+name: Idea
+description: Something the theme studio, a theme or the layout should be able to do
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to do?
+    validations:
+      required: true

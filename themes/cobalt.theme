@@ -1,0 +1,37 @@
+# Cobalt - part of UI Reforged for Code::Blocks. Copy this file, rename it, change the colours: done.
+[theme]
+name    = Cobalt
+author  = UI Reforged
+tagline = Deep blue, warm strings
+kind    = dark
+order   = 3
+
+[ui]
+chrome       = #16213a
+panel        = #1a2745
+editor       = #1e2d50
+raised       = #2a3b63
+line         = #32456f
+text         = #dfe7f7
+muted        = #92a3c6
+accent       = #ffc24d
+on_accent    = #1a2338
+selection    = #34508c
+
+[signals]
+red          = #ff7a72
+green        = #7fd18b
+yellow       = #ffc24d
+blue         = #6fb1ff
+
+[syntax]
+comment      = #7f93bd
+doc          = #93aad8
+keyword      = #ff9d5c
+type         = #7fd9e8
+string       = #a8e08a
+character    = #c9e59a
+number       = #ff8fa8
+preprocessor = #c7a6ff
+operator     = #b9cbef
+function     = #ffd479

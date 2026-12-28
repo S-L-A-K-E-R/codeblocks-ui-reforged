@@ -1,0 +1,36 @@
+# Cocoa - a community theme for UI Reforged.
+[theme]
+name    = Cocoa
+author  = UI Reforged
+tagline = Dark roast, warm milk
+kind    = dark
+
+[ui]
+chrome       = #1f1814
+panel        = #261e19
+editor       = #2c231d
+raised       = #40342b
+line         = #4a3d33
+text         = #ebdfd2
+muted        = #ab9a8a
+accent       = #d99a5b
+on_accent    = #21150a
+selection    = #5a4433
+
+[signals]
+red          = #e87f6a
+green        = #a3bd6f
+yellow       = #e3b75a
+blue         = #8fb3c9
+
+[syntax]
+comment      = #98887a
+doc          = #a59c7c
+keyword      = #e59a62
+type         = #8fc0b5
+string       = #bccb80
+character    = #d6ca86
+number       = #dba5b5
+preprocessor = #cf9f78
+operator     = #d3c4b4
+function     = #f0c987

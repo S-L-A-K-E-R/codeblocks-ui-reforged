@@ -1,0 +1,37 @@
+# Cloud - part of UI Reforged for Code::Blocks. Copy this file, rename it, change the colours: done.
+[theme]
+name    = Cloud
+author  = UI Reforged
+tagline = Clean white, cool gray
+kind    = light
+order   = 2
+
+[ui]
+chrome       = #f1f3f6
+panel        = #f8f9fb
+editor       = #ffffff
+raised       = #e8ebef
+line         = #d9dee4
+text         = #1e2530
+muted        = #5b6675
+accent       = #2563d4
+on_accent    = #ffffff
+selection    = #cfe0fb
+
+[signals]
+red          = #c9303c
+green        = #1c7c3c
+yellow       = #8f6200
+blue         = #2563d4
+
+[syntax]
+comment      = #66707d
+doc          = #5b7766
+keyword      = #c22f45
+type         = #9a4b00
+string       = #0a4a94
+character    = #2a5f8f
+number       = #0c5cc0
+preprocessor = #a6336b
+operator     = #434d5a
+function     = #7540c8

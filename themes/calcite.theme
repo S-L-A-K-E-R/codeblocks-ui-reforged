@@ -1,0 +1,37 @@
+# Calcite - part of UI Reforged for Code::Blocks. Copy this file, rename it, change the colours: done.
+[theme]
+name    = Calcite
+author  = UI Reforged
+tagline = Quiet, neutral, all day
+kind    = light
+order   = 9
+
+[ui]
+chrome       = #eceef2
+panel        = #f6f7f9
+editor       = #ffffff
+raised       = #e1e5eb
+line         = #d3d8e0
+text         = #20262f
+muted        = #616b7a
+accent       = #3d4450
+on_accent    = #ffffff
+selection    = #d9dde4
+
+[signals]
+red          = #cc3340
+green        = #2f8043
+yellow       = #946800
+blue         = #2f6bd8
+
+[syntax]
+comment      = #707b8b
+doc          = #57758f
+keyword      = #8733b8
+type         = #0b7285
+string       = #23793a
+character    = #3b7d2a
+number       = #b04a12
+preprocessor = #a03a6b
+operator     = #3c4654
+function     = #1f58b8
