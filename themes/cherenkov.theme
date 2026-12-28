@@ -1,0 +1,37 @@
+# Cherenkov - part of UI Reforged for Code::Blocks. Copy this file, rename it, change the colours: done.
+[theme]
+name    = Cherenkov
+author  = UI Reforged
+tagline = Reactor-pool teal
+kind    = dark
+order   = 4
+
+[ui]
+chrome       = #0c2226
+panel        = #10292e
+editor       = #133137
+raised       = #1d434a
+line         = #26515a
+text         = #d5ecec
+muted        = #86aeb0
+accent       = #45d9cf
+on_accent    = #06201f
+selection    = #1f5f68
+
+[signals]
+red          = #ff8066
+green        = #74d6a0
+yellow       = #ecc768
+blue         = #6bbcf2
+
+[syntax]
+comment      = #6c989b
+doc          = #86b5b0
+keyword      = #45d9cf
+type         = #8fc7ff
+string       = #ffb27a
+character    = #ffc79a
+number       = #e7a7e0
+preprocessor = #ecc768
+operator     = #b5d5d5
+function     = #a7e8b4

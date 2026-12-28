@@ -1,0 +1,37 @@
+# Citron - part of UI Reforged for Code::Blocks. Copy this file, rename it, change the colours: done.
+[theme]
+name    = Citron
+author  = UI Reforged
+tagline = Fresh zest on white
+kind    = light
+order   = 3
+
+[ui]
+chrome       = #f1f4e2
+panel        = #f9fbf0
+editor       = #ffffff
+raised       = #e6ebcf
+line         = #d5dcb9
+text         = #26301b
+muted        = #67724f
+accent       = #5f7f00
+on_accent    = #ffffff
+selection    = #e3efa8
+
+[signals]
+red          = #c43d2b
+green        = #3f7d1e
+yellow       = #9a6f00
+blue         = #2467a6
+
+[syntax]
+comment      = #717d5e
+doc          = #5f7a48
+keyword      = #4d7300
+type         = #00758a
+string       = #b34a00
+character    = #a35a00
+number       = #8a3fa0
+preprocessor = #7a6400
+operator     = #47523a
+function     = #1f5fa8

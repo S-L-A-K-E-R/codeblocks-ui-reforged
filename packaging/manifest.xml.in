@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<CodeBlocks_plugin_manifest_file>
+    <SdkVersion major="2" minor="25" release="0" />
+    <Plugin name="UIReforged">
+        <Value title="UI Reforged" />
+        <Value version="@VERSION@" />
+        <Value description="A modern look for all of Code::Blocks: themes, icons, a cleaner layout, a command palette. View > Theme, or Ctrl+Shift+T." />
+        <Value author="S-L-A-K-E-R and contributors" />
+        <Value authorEmail="" />
+        <Value authorWebsite="https://github.com/S-L-A-K-E-R/codeblocks-ui-reforged" />
+        <Value thanksTo="The Code::Blocks and wxWidgets teams" />
+        <Value license="GPL-3.0-or-later" />
+    </Plugin>
+</CodeBlocks_plugin_manifest_file>

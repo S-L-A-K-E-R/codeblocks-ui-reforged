@@ -1,0 +1,37 @@
+# Cinnabar - part of UI Reforged for Code::Blocks. Copy this file, rename it, change the colours: done.
+[theme]
+name    = Cinnabar
+author  = UI Reforged
+tagline = Ink, paper and one loud red
+kind    = dark
+order   = 5
+
+[ui]
+chrome       = #a31621
+panel        = #211d1e
+editor       = #272223
+raised       = #383132
+line         = #463d3e
+text         = #f4ecea
+muted        = #ab9c9b
+accent       = #ff4d4f
+on_accent    = #210507
+selection    = #6d2530
+
+[signals]
+red          = #ff6b66
+green        = #9ccc7a
+yellow       = #f2c14e
+blue         = #86b3e6
+
+[syntax]
+comment      = #8f8180
+doc          = #a8958f
+keyword      = #ff6b66
+type         = #f4b9a7
+string       = #e9d08a
+character    = #f0dca6
+number       = #9fc7e8
+preprocessor = #d99ac6
+operator     = #d9cccb
+function     = #ffffff

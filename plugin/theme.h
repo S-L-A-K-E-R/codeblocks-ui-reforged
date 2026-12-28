@@ -1,0 +1,70 @@
+// Themes, look settings and colour arithmetic.
+#pragma once
+#include <wx/colour.h>
+#include <wx/string.h>
+#include <map>
+#include <string>
+#include <vector>
+
+namespace reforged {
+
+/// One theme, exactly as written in a .theme file.
+struct Theme {
+    wxString id, name, author, tagline;
+    bool dark = true;
+    int order = 1000;
+    // Surfaces, from the window chrome inwards.
+    wxColour chrome, panel, editor, raised, line, text, muted, accent, onAccent, selection;
+    // Signals: errors, success, warnings, information.
+    wxColour red, green, yellow, blue;
+    // Code.
+    wxColour comment, doc, keyword, type, string, character, number, preprocessor, op, function;
+
+    bool IsOk() const { return !id.empty(); }
+    wxColour ChromeText() const;    ///< Readable text on the top bar.
+    wxColour ChromeMuted() const;   ///< Secondary text on the top bar.
+    wxColour ChromeAccent() const;  ///< Accent, or text when the accent would vanish on the chrome.
+};
+
+/// Everything about the look that is independent of the theme.
+struct Look {
+    enum Corners { Sharp = 0, Soft = 1, Round = 2 };
+    wxString theme = "cobalt";
+    wxString accent;            ///< Empty: use the theme's own accent.
+    int corners = Soft;
+    bool compact = false;
+    bool shell = true;          ///< Top bar, activity rail, tidy layout.
+    bool titleBar = true;       ///< Merge the window title bar into the top bar.
+    bool editorColours = true;  ///< Colour source code from the theme.
+    bool scrollBars = true;     ///< Slim themed scroll bars.
+
+    void Load();
+    void Save() const;
+    int Radius() const { return corners == Sharp ? 0 : corners == Soft ? 5 : 9; }
+};
+
+wxColour Mix(const wxColour& a, const wxColour& b, double amountOfB);
+double Contrast(const wxColour& a, const wxColour& b);
+/// Moves `ink` towards black or white until it is readable on `paper`.
+wxColour Readable(const wxColour& ink, const wxColour& paper, double ratio = 4.5);
+
+/// Files shipped in UIReforged.zip, plus anything in the user's own reforged folder.
+class Library {
+public:
+    static Library& Get();
+    void Load();
+    const std::vector<Theme>& Themes() const { return m_themes; }
+    const Theme* Find(const wxString& id) const;
+    /// SVG source of an icon, or nullptr.
+    const std::string* Icon(const std::string& name) const;
+    wxString UserFolder() const;   ///< Where people drop their own .theme and .svg files.
+private:
+    void AddFile(const wxString& name, const std::string& content);
+    std::vector<Theme> m_themes;
+    std::map<std::string, std::string> m_icons;
+};
+
+Theme& Current();
+Look& CurrentLook();
+
+} // namespace reforged

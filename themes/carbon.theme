@@ -1,0 +1,37 @@
+# Carbon - part of UI Reforged for Code::Blocks. Copy this file, rename it, change the colours: done.
+[theme]
+name    = Carbon
+author  = UI Reforged
+tagline = Neutral graphite, copper light
+kind    = dark
+order   = 2
+
+[ui]
+chrome       = #1d1e20
+panel        = #232427
+editor       = #28292c
+raised       = #35373b
+line         = #3d3f44
+text         = #e3e3e1
+muted        = #9a9b9d
+accent       = #e08a52
+on_accent    = #1d1712
+selection    = #4a4d55
+
+[signals]
+red          = #e8706a
+green        = #8cbf7a
+yellow       = #dfb45c
+blue         = #78a8d8
+
+[syntax]
+comment      = #84878c
+doc          = #9aa39a
+keyword      = #e08a52
+type         = #86b9c9
+string       = #a9bf7a
+character    = #c4bf7a
+number       = #d3a6cf
+preprocessor = #c79f78
+operator     = #c9cacc
+function     = #e6c27e

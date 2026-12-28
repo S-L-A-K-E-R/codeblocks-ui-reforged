@@ -1,0 +1,37 @@
+# Chlorophyll - part of UI Reforged for Code::Blocks. Copy this file, rename it, change the colours: done.
+[theme]
+name    = Chlorophyll
+author  = UI Reforged
+tagline = Forest floor at dusk
+kind    = dark
+order   = 6
+
+[ui]
+chrome       = #17241c
+panel        = #1c2b22
+editor       = #213228
+raised       = #2e4436
+line         = #395243
+text         = #e2ebdd
+muted        = #95aa98
+accent       = #a6d65c
+on_accent    = #142008
+selection    = #3b5f42
+
+[signals]
+red          = #f08a75
+green        = #a6d65c
+yellow       = #e6c76a
+blue         = #86bfe0
+
+[syntax]
+comment      = #789480
+doc          = #93b08f
+keyword      = #a6d65c
+type         = #7fd0b8
+string       = #f0c48a
+character    = #e8d69a
+number       = #e6a3b4
+preprocessor = #d7b8f0
+operator     = #c4d4c4
+function     = #f2dd8c

@@ -1,0 +1,535 @@
+LIBRARY "wxmsw32u_gcc_custom.dll"
+EXPORTS
+    _Z10wxOnAssertPKciS0_S0_PKw
+    _Z10wxOnAssertPKciS0_S0_S0_
+    _Z11wxDirExistsRK8wxString
+    _Z12wxFileExistsRK8wxString
+    _Z12wxMessageBoxRK8wxStringS1_lP8wxWindowii
+    _Z12wxRemoveFileRK8wxString
+    _Z13wxGetUserNamev
+    _Z16wxStripMenuCodesRK8wxStringi
+    _Z19wxFindWinFromHandleP6HWND__
+    _Z19wxGetTopLevelParentP12wxWindowBase
+    _Z19wxGet_wxConvLibcPtrv
+    _Z20wxGet_wxConvLocalPtrv
+    _Z7wxNewIdv
+    _ZN10wxFileName5MkdirERK8wxStringii
+    _ZN10wxFileName6AssignERK8wxString12wxPathFormat
+    _ZN10wxListBase4InitE9wxKeyType
+    _ZN10wxListBaseD2Ev
+    _ZN10wxListCtrl7ArrangeEi
+    _ZN10wxMenuBase4InitEl
+    _ZN10wxMenuBase6InsertEyP10wxMenuItem
+    _ZN10wxMenuBaseD2Ev
+    _ZN10wxNodeBaseC2EP10wxListBasePS_S2_PvRK9wxListKey
+    _ZN10wxStockGDI9GetColourENS_4ItemE
+    _ZN10wxTextAttr17GetFontAttributesERK6wxFonti
+    _ZN10wxTextAttrC1ERK8wxColourS2_RK6wxFont19wxTextAttrAlignment
+    _ZN10wxTextCtrlC1EP8wxWindowiRK8wxStringRK7wxPointRK6wxSizelRK11wxValidatorS4_
+    _ZN11wxImageList3AddERK8wxBitmapS2_
+    _ZN11wxImageList6CreateEiibi
+    _ZN11wxSizerItemC1EP8wxWindowiiiP8wxObject
+    _ZN12wxAuiManager10DetachPaneEP8wxWindow
+    _ZN12wxAuiManager10GetManagerEP8wxWindow
+    _ZN12wxAuiManager11GetAllPanesEv
+    _ZN12wxAuiManager14SetArtProviderEP12wxAuiDockArt
+    _ZN12wxAuiManager6UpdateEv
+    _ZN12wxAuiManager7AddPaneEP8wxWindowRK13wxAuiPaneInfo
+    _ZN12wxAuiManager7GetPaneEP8wxWindow
+    _ZN12wxAuiManager7GetPaneERK8wxString
+    _ZN12wxColourBase10FromStringERK8wxString
+    _ZN12wxDialogBase11IsEscapeKeyERK10wxKeyEvent
+    _ZN12wxDialogBase15ShowWindowModalEv
+    _ZN12wxDialogBase18DoLayoutAdaptationEv
+    _ZN12wxDialogBase21CanDoLayoutAdaptationEv
+    _ZN12wxDialogBase26SendWindowModalDialogEventEi
+    _ZN12wxDialogBaseC2Ev
+    _ZN12wxEvtHandler10QueueEventEP7wxEvent
+    _ZN12wxEvtHandler12ProcessEventER7wxEvent
+    _ZN12wxEvtHandler15DoSetClientDataEPv
+    _ZN12wxEvtHandler16SearchEventTableER12wxEventTableR7wxEvent
+    _ZN12wxEvtHandler17DoSetClientObjectEP12wxClientData
+    _ZN12wxEvtHandler21WXReservedEvtHandler1EPv
+    _ZN12wxEvtHandler21WXReservedEvtHandler2EPv
+    _ZN12wxEvtHandler6DoBindEiiiP14wxEventFunctorP8wxObject
+    _ZN12wxEvtHandler8DoUnbindEiiiRK14wxEventFunctorP8wxObject
+    _ZN12wxEvtHandler8TryAfterER7wxEvent
+    _ZN12wxEvtHandler9TryBeforeER7wxEvent
+    _ZN12wxEvtHandlerC2Ev
+    _ZN12wxEvtHandlerD2Ev
+    _ZN12wxWindowBase10GetCaptureEv
+    _ZN12wxWindowBase10InitDialogEv
+    _ZN12wxWindowBase10SetMaxSizeERK6wxSize
+    _ZN12wxWindowBase10SetMinSizeERK6wxSize
+    _ZN12wxWindowBase11RemoveChildEPS_
+    _ZN12wxWindowBase12DoNavigateInEi
+    _ZN12wxWindowBase12LayoutPhase1EPi
+    _ZN12wxWindowBase12LayoutPhase2EPi
+    _ZN12wxWindowBase12SetValidatorERK11wxValidator
+    _ZN12wxWindowBase13SendSizeEventEi
+    _ZN12wxWindowBase14DoSetSizeHintsEiiiiii
+    _ZN12wxWindowBase14FindWindowByIdElPK8wxWindow
+    _ZN12wxWindowBase14MoveConstraintEii
+    _ZN12wxWindowBase14SendIdleEventsER11wxIdleEvent
+    _ZN12wxWindowBase14SetNextHandlerEP12wxEvtHandler
+    _ZN12wxWindowBase14UpdateWindowUIEl
+    _ZN12wxWindowBase15ClearBackgroundEv
+    _ZN12wxWindowBase16DoMoveInTabOrderEP8wxWindowNS_11WindowOrderE
+    _ZN12wxWindowBase16DoSetToolTipTextERK8wxString
+    _ZN12wxWindowBase16DoSetVirtualSizeEii
+    _ZN12wxWindowBase16DoUpdateWindowUIER15wxUpdateUIEvent
+    _ZN12wxWindowBase17InheritAttributesEv
+    _ZN12wxWindowBase17SetSizeConstraintEiiii
+    _ZN12wxWindowBase17ToggleWindowStyleEi
+    _ZN12wxWindowBase17WXReservedWindow1EPv
+    _ZN12wxWindowBase17WXReservedWindow2EPv
+    _ZN12wxWindowBase17WXReservedWindow3EPv
+    _ZN12wxWindowBase18DoSetWindowVariantE15wxWindowVariant
+    _ZN12wxWindowBase18SetBackgroundStyleE17wxBackgroundStyle
+    _ZN12wxWindowBase18SetConstraintSizesEb
+    _ZN12wxWindowBase18SetPreviousHandlerEP12wxEvtHandler
+    _ZN12wxWindowBase19SetBackgroundColourERK8wxColour
+    _ZN12wxWindowBase19SetForegroundColourERK8wxColour
+    _ZN12wxWindowBase20InformFirstDirectionEiii
+    _ZN12wxWindowBase20TransferDataToWindowEv
+    _ZN12wxWindowBase22TransferDataFromWindowEv
+    _ZN12wxWindowBase25GetClassDefaultAttributesE15wxWindowVariant
+    _ZN12wxWindowBase29WXSetInitialFittingClientSizeEiP7wxSizer
+    _ZN12wxWindowBase31DoGetPopupMenuSelectionFromUserER6wxMenuii
+    _ZN12wxWindowBase3FitEv
+    _ZN12wxWindowBase4ThawEv
+    _ZN12wxWindowBase5CloseEb
+    _ZN12wxWindowBase6EnableEb
+    _ZN12wxWindowBase6FreezeEv
+    _ZN12wxWindowBase6LayoutEv
+    _ZN12wxWindowBase7DestroyEv
+    _ZN12wxWindowBase7DoPhaseEi
+    _ZN12wxWindowBase7FromDIPERK6wxSizePKS_
+    _ZN12wxWindowBase8AddChildEPS_
+    _ZN12wxWindowBase8DoCentreEi
+    _ZN12wxWindowBase8TryAfterER7wxEvent
+    _ZN12wxWindowBase8ValidateEv
+    _ZN12wxWindowBase9FindFocusEv
+    _ZN12wxWindowBase9FitInsideEv
+    _ZN12wxWindowBase9TryBeforeER7wxEvent
+    _ZN12wxWindowBaseC2Ev
+    _ZN12wxWindowBaseD2Ev
+    _ZN13wxArrayString3AddERK8wxStringy
+    _ZN13wxArrayString4InitEb
+    _ZN13wxArrayStringD1Ev
+    _ZN13wxArtProvider13DoGetSizeHintERK8wxString
+    _ZN13wxArtProvider4PushEPS_
+    _ZN13wxArtProvider6DeleteEPS_
+    _ZN13wxArtProvider6RemoveEPS_
+    _ZN13wxArtProviderD2Ev
+    _ZN13wxAuiNotebook13SetNormalFontERK6wxFont
+    _ZN13wxAuiNotebook14SetArtProviderEP11wxAuiTabArt
+    _ZN13wxAuiNotebook15SetSelectedFontERK6wxFont
+    _ZN13wxAuiNotebook16SetMeasuringFontERK6wxFont
+    _ZN13wxXmlResource10DoGetXRCIDEPKci
+    _ZN14wxAuiMSWTabArtC1Ev
+    _ZN14wxBitmapBundle7FromSVGEPKcRK6wxSize
+    _ZN14wxBitmapBundleC1ERK8wxBitmap
+    _ZN14wxBitmapBundleC1ERKS_
+    _ZN14wxBitmapBundleC1Ev
+    _ZN14wxBitmapBundleD1Ev
+    _ZN14wxBitmapBundleaSERKS_
+    _ZN14wxEventFunctorD2Ev
+    _ZN14wxFormatString7AsWCharEv
+    _ZN14wxMenuItemBase12GetLabelTextERK8wxString
+    _ZN14wxMenuItemBase3NewEP6wxMenuiRK8wxStringS4_10wxItemKindS1_
+    _ZN14wxTranslations21GetUntranslatedStringERK8wxString
+    _ZN14wxTranslations3GetEv
+    _ZN15wxSystemOptions9SetOptionERK8wxStringi
+    _ZN16wxFontEnumerator15IsValidFacenameERK8wxString
+    _ZN16wxNonOwnedWindow12DoClearShapeEv
+    _ZN16wxNonOwnedWindow14DoSetPathShapeERK14wxGraphicsPath
+    _ZN16wxNonOwnedWindow16DoSetRegionShapeERK8wxRegion
+    _ZN16wxNonOwnedWindow8ReparentEP12wxWindowBase
+    _ZN16wxScrollWinEventC1Eiii
+    _ZN16wxZipInputStream12GetNextEntryEv
+    _ZN16wxZipInputStreamC1ER13wxInputStreamR8wxMBConv
+    _ZN16wxZipInputStreamD1Ev
+    _ZN17wxCriticalSection5EnterEv
+    _ZN17wxCriticalSection5LeaveEv
+    _ZN17wxStringTokenizer12GetNextTokenEv
+    _ZN17wxStringTokenizerC1ERK8wxStringS2_21wxStringTokenizerMode
+    _ZN18wxAuiGenericTabArt12ShowDropDownEP8wxWindowRK22wxAuiNotebookPageArrayi
+    _ZN18wxAuiGenericTabArt13SetNormalFontERK6wxFont
+    _ZN18wxAuiGenericTabArt13SetSizingInfoERK6wxSizeyP8wxWindow
+    _ZN18wxAuiGenericTabArt15SetActiveColourERK8wxColour
+    _ZN18wxAuiGenericTabArt15SetSelectedFontERK6wxFont
+    _ZN18wxAuiGenericTabArt16SetMeasuringFontERK6wxFont
+    _ZN18wxAuiGenericTabArt23UpdateColoursFromSystemEv
+    _ZN18wxAuiGenericTabArt8SetFlagsEj
+    _ZN18wxAuiGenericTabArt9SetColourERK8wxColour
+    _ZN18wxAuiGenericTabArtC2Ev
+    _ZN18wxAuiGenericTabArtD2Ev
+    _ZN18wxControlContainer12SetLastFocusEP8wxWindow
+    _ZN18wxControlContainer21HandleOnWindowDestroyEP12wxWindowBase
+    _ZN18wxFFileInputStreamC1ERK8wxStringS2_
+    _ZN18wxFFileInputStreamD1Ev
+    _ZN19wxAuiDefaultDockArt23UpdateColoursFromSystemEv
+    _ZN19wxAuiDefaultDockArt7GetFontEi
+    _ZN19wxAuiDefaultDockArt7SetFontEiRK6wxFont
+    _ZN19wxAuiDefaultDockArt9GetMetricEi
+    _ZN19wxAuiDefaultDockArt9SetColourEiRK8wxColour
+    _ZN19wxAuiDefaultDockArt9SetMetricEii
+    _ZN19wxAuiDefaultDockArtC1Ev
+    _ZN19wxAuiDefaultDockArtC2Ev
+    _ZN19wxTopLevelWindowMSW14SetTransparentEh
+    _ZN19wxTopLevelWindowMSW14ShowFullScreenEbl
+    _ZN19wxTopLevelWindowMSW17CanSetTransparentEv
+    _ZN19wxTopLevelWindowMSW17EnableCloseButtonEb
+    _ZN19wxTopLevelWindowMSW18SetLayoutDirectionE17wxLayoutDirection
+    _ZN19wxTopLevelWindowMSW20EnableMaximizeButtonEb
+    _ZN19wxTopLevelWindowMSW20EnableMinimizeButtonEb
+    _ZN19wxTopLevelWindowMSW20RequestUserAttentionEi
+    _ZN19wxTopLevelWindowMSW20SetContentProtectionE19wxContentProtection
+    _ZN19wxTopLevelWindowMSW21ShowWithoutActivatingEv
+    _ZN19wxTopLevelWindowMSW24MSWUpdateFontOnDPIChangeERK6wxSize
+    _ZN19wxTopLevelWindowMSW5RaiseEv
+    _ZN19wxTopLevelWindowMSW6DoThawEv
+    _ZN19wxTopLevelWindowMSW7DestroyEv
+    _ZN19wxTopLevelWindowMSW7IconizeEb
+    _ZN19wxTopLevelWindowMSW7RestoreEv
+    _ZN19wxTopLevelWindowMSW8DoFreezeEv
+    _ZN19wxTopLevelWindowMSW8MaximizeEb
+    _ZN19wxTopLevelWindowMSW8SetIconsERK12wxIconBundle
+    _ZN19wxTopLevelWindowMSW8SetTitleERK8wxString
+    _ZN19wxTopLevelWindowMSWD2Ev
+    _ZN20wxTopLevelWindowBase10SetMaxSizeERK6wxSize
+    _ZN20wxTopLevelWindowBase10SetMinSizeERK6wxSize
+    _ZN20wxTopLevelWindowBase14WXReservedTLW1EPv
+    _ZN20wxTopLevelWindowBase14WXReservedTLW2EPv
+    _ZN20wxTopLevelWindowBase14WXReservedTLW3EPv
+    _ZN20wxTopLevelWindowBase16DoUpdateWindowUIER15wxUpdateUIEvent
+    _ZN20wxTopLevelWindowBase26GetRectForTopLevelChildrenEPiS0_S0_S0_
+    _ZN20wxTopLevelWindowBase6LayoutEv
+    _ZN20wxTopLevelWindowBase8DoCentreEi
+    _ZN22wxControlContainerBase10DoSetFocusEv
+    _ZN22wxControlContainerBase22UpdateCanFocusChildrenEv
+    _ZN22wxSystemSettingsNative7GetFontE12wxSystemFont
+    _ZN22wxSystemSettingsNative9GetColourE14wxSystemColour
+    _ZN24wxItemContainerImmutable18SetStringSelectionERK8wxString
+    _ZN5wxDir11GetAllFilesERK8wxStringP13wxArrayStringS2_i
+    _ZN6wxFile5CloseEv
+    _ZN6wxFile6CreateERK8wxStringbi
+    _ZN6wxFont11SetFaceNameERK8wxString
+    _ZN6wxFontD1Ev
+    _ZN6wxMenu4InitEv
+    _ZN6wxMenu8DoAppendEP10wxMenuItem
+    _ZN6wxMenuD1Ev
+    _ZN7wxBrushD1Ev
+    _ZN7wxEventC2ERKS_
+    _ZN7wxEventC2Eii
+    _ZN7wxFFile4OpenERK8wxStringS2_
+    _ZN7wxFFile5CloseEv
+    _ZN7wxFFile5WriteERK8wxStringRK8wxMBConv
+    _ZN7wxFFile7ReadAllEP8wxStringRK8wxMBConv
+    _ZN7wxFFileC1ERK8wxStringS2_
+    _ZN7wxImage9InitAlphaEv
+    _ZN7wxRegEx4InitEv
+    _ZN7wxRegEx7CompileERK8wxStringi
+    _ZN7wxRegExD1Ev
+    _ZN7wxTimer4InitEv
+    _ZN7wxTimer4StopEv
+    _ZN7wxTimer5StartEib
+    _ZN7wxTimer8SetOwnerEP12wxEvtHandleri
+    _ZN7wxTimerD1Ev
+    _ZN8wxBitmap15CreateFromImageERK7wxImagei
+    _ZN8wxBitmap8UseAlphaEb
+    _ZN8wxBitmapD1Ev
+    _ZN8wxColour4InitEv
+    _ZN8wxColour8InitRGBAEhhhh
+    _ZN8wxCursor13InitFromStockE13wxStockCursor
+    _ZN8wxCursorD1Ev
+    _ZN8wxDialog13MSWWindowProcEjyx
+    _ZN8wxDialog18SetWindowStyleFlagEl
+    _ZN8wxDialog4InitEv
+    _ZN8wxDialog4ShowEb
+    _ZN8wxDialog6CreateEP8wxWindowiRK8wxStringRK7wxPointRK6wxSizelS4_
+    _ZN8wxDialog8EndModalEi
+    _ZN8wxDialog9ShowModalEv
+    _ZN8wxDialogD2Ev
+    _ZN8wxObject3RefERKS_
+    _ZN8wxObject5UnRefEv
+    _ZN8wxString10ConvertStrEPKcyRK8wxMBConv
+    _ZN8wxString13DoFormatWcharEPKwz
+    _ZN8wxString4TrimEb
+    _ZN8wxString4nposE DATA
+    _ZN8wxString7ReplaceERKS_S1_b
+    _ZN8wxString9FromAsciiEPKc
+    _ZN8wxString9MakeLowerEv
+    _ZN8wxString9MakeUpperEv
+    _ZN8wxThread11TestDestroyEv
+    _ZN8wxThreadD2Ev
+    _ZN8wxWindow10MSWCommandEjt
+    _ZN8wxWindow11DoPopupMenuEP6wxMenuii
+    _ZN8wxWindow11MSWOnNotifyEixPx
+    _ZN8wxWindow11MSWOnScrollEittP6HWND__
+    _ZN8wxWindow11ScrollLinesEi
+    _ZN8wxWindow11ScrollPagesEi
+    _ZN8wxWindow11WarpPointerEii
+    _ZN8wxWindow12DoMoveWindowEiiii
+    _ZN8wxWindow12DoSetToolTipEP9wxToolTip
+    _ZN8wxWindow12ScrollWindowEiiPK6wxRect
+    _ZN8wxWindow12SetScrollPosEiib
+    _ZN8wxWindow12SetScrollbarEiiiib
+    _ZN8wxWindow12SetupColoursEv
+    _ZN8wxWindow13MSWOnDrawItemEiPPv
+    _ZN8wxWindow13MSWWindowProcEjyx
+    _ZN8wxWindow13SetDropTargetEP12wxDropTarget
+    _ZN8wxWindow13SetExtraStyleEl
+    _ZN8wxWindow14DoCaptureMouseEv
+    _ZN8wxWindow14DoReleaseMouseEv
+    _ZN8wxWindow14OnInternalIdleEv
+    _ZN8wxWindow14RegisterHotKeyEiii
+    _ZN8wxWindow15AssociateHandleEP6HWND__
+    _ZN8wxWindow15DoSetClientSizeEii
+    _ZN8wxWindow15DragAcceptFilesEb
+    _ZN8wxWindow15GetMSWClassNameEl
+    _ZN8wxWindow15SetFocusFromKbdEv
+    _ZN8wxWindow16DissociateHandleEv
+    _ZN8wxWindow16HandleMenuSelectEttP7HMENU__
+    _ZN8wxWindow16LoadNativeDialogEPS_RK8wxString
+    _ZN8wxWindow16LoadNativeDialogEPS_i
+    _ZN8wxWindow16MSWDefWindowProcEjyx
+    _ZN8wxWindow16MSWDestroyWindowEv
+    _ZN8wxWindow16MSWHandleMessageEPxjyx
+    _ZN8wxWindow16MSWOnMeasureItemEiPPv
+    _ZN8wxWindow16UnregisterHotKeyEi
+    _ZN8wxWindow17EnableTouchEventsEi
+    _ZN8wxWindow17MSWProcessMessageEP6tagMSG
+    _ZN8wxWindow17MSWShowWithEffectEb12wxShowEffectj
+    _ZN8wxWindow17SetDoubleBufferedEb
+    _ZN8wxWindow18SetLayoutDirectionE17wxLayoutDirection
+    _ZN8wxWindow18SetWindowStyleFlagEl
+    _ZN8wxWindow19CreateUsingMSWClassEPKwPS_iRK7wxPointRK6wxSizelRK8wxString
+    _ZN8wxWindow19HandleSettingChangeEyx
+    _ZN8wxWindow19MSWTranslateMessageEP6tagMSG
+    _ZN8wxWindow20CreateWindowFromHWNDEPS_P6HWND__
+    _ZN8wxWindow20MSWFindMenuFromHMENUEP7HMENU__
+    _ZN8wxWindow21MSWGetBgBrushForChildEP5HDC__PS_
+    _ZN8wxWindow23AdoptAttributesFromHWNDEv
+    _ZN8wxWindow24DoSendMenuOpenCloseEventEiP6wxMenu
+    _ZN8wxWindow24EndRepositioningChildrenEv
+    _ZN8wxWindow24MSWUpdateFontOnDPIChangeERK6wxSize
+    _ZN8wxWindow26BeginRepositioningChildrenEv
+    _ZN8wxWindow26MSWShouldPreProcessMessageEP6tagMSG
+    _ZN8wxWindow4InitEv
+    _ZN8wxWindow4ShowEb
+    _ZN8wxWindow5LowerEv
+    _ZN8wxWindow5RaiseEv
+    _ZN8wxWindow5SetIdEi
+    _ZN8wxWindow6DoThawEv
+    _ZN8wxWindow6UpdateEv
+    _ZN8wxWindow7RefreshEbPK6wxRect
+    _ZN8wxWindow7SetFontERK6wxFont
+    _ZN8wxWindow8DoEnableEb
+    _ZN8wxWindow8DoFreezeEv
+    _ZN8wxWindow8ReparentEP12wxWindowBase
+    _ZN8wxWindow8SetFocusEv
+    _ZN8wxWindow8SetLabelERK8wxString
+    _ZN8wxWindow9DoSetSizeEiiiii
+    _ZN8wxWindow9SetCursorERK8wxCursor
+    _ZN8wxWindowD2Ev
+    _ZN9wxPaintDCC1EP8wxWindow
+    _ZN9wxPrivate18GetUntypedNullDataEv
+    _ZNK10wxFileName11GetFullNameEv
+    _ZNK10wxFileName11GetFullPathE12wxPathFormat
+    _ZNK10wxFileName7GetPathEi12wxPathFormat
+    _ZNK10wxListBase4FindERK9wxListKey
+    _ZNK10wxMenuBase8FindItemEiPP6wxMenu
+    _ZNK10wxMenuItem9GetBitmapEb
+    _ZNK11wxImageList13GetImageCountEv
+    _ZNK12wxColourBase11GetAsStringEl
+    _ZNK12wxDialogBase11GetModalityEv
+    _ZNK12wxDialogBase13GetEventTableEv
+    _ZNK12wxDialogBase17GetEventHashTableEv
+    _ZNK12wxEvtHandler12GetClassInfoEv
+    _ZNK12wxEvtHandler13GetEventTableEv
+    _ZNK12wxEvtHandler15DoGetClientDataEv
+    _ZNK12wxEvtHandler17DoGetClientObjectEv
+    _ZNK12wxEvtHandler17GetEventHashTableEv
+    _ZNK12wxWindowBase10IsTopLevelEv
+    _ZNK12wxWindowBase11DoIsExposedEii
+    _ZNK12wxWindowBase11DoIsExposedEiiii
+    _ZNK12wxWindowBase11GetBestSizeEv
+    _ZNK12wxWindowBase12IsDescendantEPS_
+    _ZNK12wxWindowBase13DoGetBestSizeEv
+    _ZNK12wxWindowBase14IsBeingDeletedEv
+    _ZNK12wxWindowBase15IsShownOnScreenEv
+    _ZNK12wxWindowBase16DoGetVirtualSizeEv
+    _ZNK12wxWindowBase17GetSizeConstraintEPiS0_
+    _ZNK12wxWindowBase17HandleWindowEventER7wxEvent
+    _ZNK12wxWindowBase18ClientToWindowSizeERK6wxSize
+    _ZNK12wxWindowBase18GetHelpTextAtPointERK7wxPointN11wxHelpEvent6OriginE
+    _ZNK12wxWindowBase18WindowToClientSizeERK6wxSize
+    _ZNK12wxWindowBase19DoGetScreenPositionEPiS0_
+    _ZNK12wxWindowBase19GetBackgroundColourEv
+    _ZNK12wxWindowBase19GetClientAreaOriginEv
+    _ZNK12wxWindowBase19GetEffectiveMinSizeEv
+    _ZNK12wxWindowBase19GetForegroundColourEv
+    _ZNK12wxWindowBase21GetContentScaleFactorEv
+    _ZNK12wxWindowBase21GetPositionConstraintEPiS0_
+    _ZNK12wxWindowBase23GetClientSizeConstraintEPiS0_
+    _ZNK12wxWindowBase27AdjustForParentClientOriginERiS0_i
+    _ZNK12wxWindowBase32IsTransparentBackgroundSupportedEP8wxString
+    _ZNK12wxWindowBase8HasFocusEv
+    _ZNK12wxWindowBase9CanScrollEi
+    _ZNK12wxWindowBase9DoHitTestEii
+    _ZNK12wxWindowBase9IsEnabledEv
+    _ZNK13wxArtProvider12GetClassInfoEv
+    _ZNK13wxAuiPaneInfo7IsValidEv
+    _ZNK13wxMenuBarBase7GetMenuEy
+    _ZNK13wxMenuBarBase8FindMenuERK8wxString
+    _ZNK13wxToolBarBase8FindByIdEi
+    _ZNK14wxBitmapBundle9GetBitmapERK6wxSize
+    _ZNK14wxFormatString15GetArgumentTypeEj
+    _ZNK14wxTranslations19GetTranslatedStringERK8wxStringS2_S2_
+    _ZNK15wxStatusBarBase13GetStatusTextEi
+    _ZNK16wxNonOwnedWindow13IsThisEnabledEv
+    _ZNK17wxStringTokenizer13HasMoreTokensEv
+    _ZNK18wxFFileInputStream4IsOkEv
+    _ZNK19wxTopLevelWindowMSW10IsIconizedEv
+    _ZNK19wxTopLevelWindowMSW11IsMaximizedEv
+    _ZNK19wxTopLevelWindowMSW11MSWGetStyleElPm
+    _ZNK19wxTopLevelWindowMSW12MSWGetParentEv
+    _ZNK19wxTopLevelWindowMSW13DoGetPositionEPiS0_
+    _ZNK19wxTopLevelWindowMSW20GetContentProtectionEv
+    _ZNK19wxTopLevelWindowMSW24MSWGetCreateWindowCoordsERK7wxPointRK6wxSizeRiS6_S6_S6_
+    _ZNK19wxTopLevelWindowMSW8GetTitleEv
+    _ZNK19wxTopLevelWindowMSW9DoGetSizeEPiS0_
+    _ZNK20wxArgNormalizerWcharIRK8wxStringE3getEv
+    _ZNK20wxTopLevelWindowBase16DoClientToScreenEPiS0_
+    _ZNK20wxTopLevelWindowBase16DoScreenToClientEPiS0_
+    _ZNK20wxTopLevelWindowBase17IsAlwaysMaximizedEv
+    _ZNK20wxTopLevelWindowBase21IsTopNavigationDomainEN12wxWindowBase14NavigationKindE
+    _ZNK22wxControlContainerBase12AcceptsFocusEv
+    _ZNK22wxControlContainerBase24HasTransparentBackgroundEv
+    _ZNK22wxControlContainerBase28HasAnyChildrenAcceptingFocusEv
+    _ZNK4wxDC6GetHDCEv
+    _ZNK6wxFont8GetHFONTEv
+    _ZNK6wxRect8ContainsEii
+    _ZNK7wxEvent12GetClassInfoEv
+    _ZNK7wxImage4IsOkEv
+    _ZNK7wxImage7GetDataEv
+    _ZNK7wxImage8GetAlphaEv
+    _ZNK7wxRegEx7MatchesERK8wxStringi
+    _ZNK7wxRegEx8GetMatchEPyS0_y
+    _ZNK7wxRegEx8GetMatchERK8wxStringy
+    _ZNK7wxTimer9IsRunningEv
+    _ZNK8wxBitmap14ConvertToImageEv
+    _ZNK8wxBitmap8HasAlphaEv
+    _ZNK8wxDialog12GetClassInfoEv
+    _ZNK8wxObject12CloneRefDataEPK12wxRefCounter
+    _ZNK8wxObject12GetClassInfoEv
+    _ZNK8wxObject13CreateRefDataEv
+    _ZNK8wxString10BeforeLastE9wxUniCharPS_
+    _ZNK8wxString10StartsWithERKS_PS_
+    _ZNK8wxString11BeforeFirstE9wxUniCharPS_
+    _ZNK8wxString3MidEyy
+    _ZNK8wxString4FindE9wxUniCharb
+    _ZNK8wxString4LeftEy
+    _ZNK8wxString6AsCharERK8wxMBConv
+    _ZNK8wxString6ToLongEPli
+    _ZNK8wxString7compareEPKc
+    _ZNK8wxString7compareERKS_
+    _ZNK8wxString9AfterLastE9wxUniChar
+    _ZNK8wxWindow11MSWGetStyleElPm
+    _ZNK8wxWindow12GetCharWidthEv
+    _ZNK8wxWindow12GetClassInfoEv
+    _ZNK8wxWindow12GetScrollPosEi
+    _ZNK8wxWindow12MSWGetParentEv
+    _ZNK8wxWindow13DoGetPositionEPiS0_
+    _ZNK8wxWindow13GetCharHeightEv
+    _ZNK8wxWindow13GetEventTableEv
+    _ZNK8wxWindow14GetScrollRangeEi
+    _ZNK8wxWindow14GetScrollThumbEi
+    _ZNK8wxWindow15DoGetClientSizeEPiS0_
+    _ZNK8wxWindow15DoGetTextExtentERK8wxStringPiS3_S3_S3_PK6wxFont
+    _ZNK8wxWindow15TranslateBorderE8wxBorder
+    _ZNK8wxWindow16DoClientToScreenEPiS0_
+    _ZNK8wxWindow16DoScreenToClientEPiS0_
+    _ZNK8wxWindow16GetDefaultBorderEv
+    _ZNK8wxWindow16IsDoubleBufferedEv
+    _ZNK8wxWindow17GetDPIScaleFactorEv
+    _ZNK8wxWindow17GetEventHashTableEv
+    _ZNK8wxWindow18GetLayoutDirectionEv
+    _ZNK8wxWindow19GetWindowBorderSizeEv
+    _ZNK8wxWindow20WXAdjustFontToOwnPPIER6wxFont
+    _ZNK8wxWindow24AdjustForLayoutDirectionEiii
+    _ZNK8wxWindow24MSWGetCreateWindowCoordsERK7wxPointRK6wxSizeRiS6_S6_S6_
+    _ZNK8wxWindow26GetDefaultBorderForControlEv
+    _ZNK8wxWindow6GetDPIEv
+    _ZNK8wxWindow8GetLabelEv
+    _ZNK8wxWindow9DoGetSizeEPiS0_
+    _ZTV10wxConvAuto DATA
+    _ZTV10wxListBase DATA
+    _ZTV10wxMenuBase DATA
+    _ZTV10wxWindowDC DATA
+    _ZTV11wxImageList DATA
+    _ZTV12wxIconBundle DATA
+    _ZTV12wxMBConvUTF8 DATA
+    _ZTV14wxCommandEvent DATA
+    _ZTV14wxHtmlLinkInfo DATA
+    _ZTV14wxMenuItemList DATA
+    _ZTV15wxUpdateUIEvent DATA
+    _ZTV16wxTopLevelWindow DATA
+    _ZTV17wxStringTokenizer DATA
+    _ZTV18wxAuiGenericTabArt DATA
+    _ZTV19wxAuiDefaultDockArt DATA
+    _ZTV20wxwxMenuItemListNode DATA
+    _ZTV4wxDC DATA
+    _ZTV5wxPen DATA
+    _ZTV6wxFont DATA
+    _ZTV6wxMenu DATA
+    _ZTV7wxBrush DATA
+    _ZTV7wxTimer DATA
+    _ZTV8wxBitmap DATA
+    _ZTV8wxColour DATA
+    _ZTV8wxCursor DATA
+    _ZTV8wxDialog DATA
+    _ZTV8wxObject DATA
+    _ZTV8wxWindow DATA
+    _ZplPKcRK8wxString
+    _ZplRK8wxString9wxUniChar
+    _ZplRK8wxStringPKc
+    _ZplRK8wxStringS1_
+    wxConvLibcPtr DATA
+    wxConvLocalPtr DATA
+    wxDefaultPosition DATA
+    wxDefaultSize DATA
+    wxDefaultValidator DATA
+    wxDialogNameStr DATA
+    wxEVT_ACTIVATE DATA
+    wxEVT_ASYNC_METHOD_CALL DATA
+    wxEVT_CHOICE DATA
+    wxEVT_IDLE DATA
+    wxEVT_KEY_DOWN DATA
+    wxEVT_LEAVE_WINDOW DATA
+    wxEVT_LEFT_DCLICK DATA
+    wxEVT_LEFT_DOWN DATA
+    wxEVT_LEFT_UP DATA
+    wxEVT_MENU DATA
+    wxEVT_MOTION DATA
+    wxEVT_MOUSEWHEEL DATA
+    wxEVT_PAINT DATA
+    wxEVT_SCROLLWIN_THUMBRELEASE DATA
+    wxEVT_SCROLLWIN_THUMBTRACK DATA
+    wxEVT_SIZE DATA
+    wxEVT_TEXT DATA
+    wxEVT_TIMER DATA
+    wxEVT_UPDATE_UI DATA
+    wxEmptyString DATA
+    wxNullBitmap DATA
+    wxNullColour DATA
+    wxNullCursor DATA
+    wxNullFont DATA
+    wxNullIconBundle DATA
+    wxPanelNameStr DATA
+    wxTextCtrlNameStr DATA
+    wxTheAssertHandler DATA
+    wxTopLevelWindows DATA
+    wxTrapInAssert DATA
