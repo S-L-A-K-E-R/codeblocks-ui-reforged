@@ -426,6 +426,7 @@ EXPORTS
     _ZNK8wxObject12CloneRefDataEPK12wxRefCounter
     _ZNK8wxObject12GetClassInfoEv
     _ZNK8wxObject13CreateRefDataEv
+    _ZNK8wxString10AfterFirstE9wxUniChar
     _ZNK8wxString10BeforeLastE9wxUniCharPS_
     _ZNK8wxString10StartsWithERKS_PS_
     _ZNK8wxString11BeforeFirstE9wxUniCharPS_

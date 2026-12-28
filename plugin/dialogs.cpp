@@ -64,13 +64,15 @@ void ReplacePictures(wxListbook* book)
 /// wxHtmlWindow always starts out with black text, and pages bring their own blues and whites.
 void RecolourPage(wxHtmlWindow* page)
 {
-    static const wxString Mark = "<!--reforged-->";
-    const wxString* source = page->GetParser()->GetSource();
-    if (!source || source->empty() || source->StartsWith(Mark))
-        return;
     const Theme& t = Current();
+    const wxString mark = "<!--reforged " + t.id + t.accent.GetAsString(wxC2S_HTML_SYNTAX) + "-->";
+    const wxString* source = page->GetParser()->GetSource();
+    if (!source || source->empty() || source->StartsWith(mark))
+        return;
     const auto html = [](const wxColour& c) { return c.GetAsString(wxC2S_HTML_SYNTAX); };
     wxString result, rest = *source;
+    if (rest.StartsWith("<!--reforged "))   // coloured for another theme: drop our own first line
+        rest = rest.AfterFirst('\n');
     wxRegEx attribute("(bgcolor|text|link|color)(=['\"]?)(#?[A-Za-z0-9]+)", wxRE_ADVANCED | wxRE_ICASE);
     while (attribute.Matches(rest)) {
         size_t start = 0, length = 0;
@@ -78,13 +80,14 @@ void RecolourPage(wxHtmlWindow* page)
         const wxString name = attribute.GetMatch(rest, 1).Lower();
         wxString value = attribute.GetMatch(rest, 3);
         const wxColour given(value);
+        const bool body = rest.Left(start).AfterLast('<').Lower().StartsWith("body");
         if (given.IsOk())
-            value = html(name == "bgcolor" ? (Contrast(given, *wxWHITE) < 1.3 ? t.editor : Mix(t.editor, given, 0.2)) : Readable(given, t.editor));
+            value = html(name == "bgcolor" ? (body || Contrast(given, *wxWHITE) < 1.3 ? t.editor : Mix(t.editor, given, 0.2)) : Readable(given, t.editor));
         result << rest.Left(start) << attribute.GetMatch(rest, 1) << attribute.GetMatch(rest, 2) << value;
         rest = rest.Mid(start + length);
     }
     result << rest;
-    page->SetPage(Mark + wxString::Format("<body bgcolor=\"%s\" text=\"%s\" link=\"%s\">", html(t.editor), html(t.text), html(Readable(t.accent, t.editor))) + result);
+    page->SetPage(mark + wxString::Format("<body bgcolor=\"%s\" text=\"%s\" link=\"%s\">\n", html(t.editor), html(t.text), html(Readable(t.accent, t.editor))) + result);
 }
 
 void Adopt(wxWindow* window)
@@ -113,8 +116,11 @@ void Adopt(wxWindow* window)
 void AdoptPage(HWND window)
 {
     auto* page = dynamic_cast<wxHtmlWindow*>(wxFindWinFromHandle(window));
-    // Code completion and the start page take their colours from the registry in editor.cpp.
-    if (page && !InMainFrame(window) && dynamic_cast<wxDialog*>(wxGetTopLevelParent(page)))
+    // Code completion takes its colours from the registry in editor.cpp. The start page is only
+    // seen in the classic layout, and was made before we had a say.
+    const auto* editor = page ? dynamic_cast<EditorBase*>(page->GetParent()) : nullptr;
+    const bool startPage = editor && !editor->IsBuiltinEditor() && !CurrentLook().shell;
+    if (page && (startPage || (!InMainFrame(window) && dynamic_cast<wxDialog*>(wxGetTopLevelParent(page)))))
         RecolourPage(page);
 }
 
