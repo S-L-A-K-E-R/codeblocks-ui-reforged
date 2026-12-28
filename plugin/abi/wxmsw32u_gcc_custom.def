@@ -256,6 +256,8 @@ EXPORTS
     _ZN6wxFile6CreateERK8wxStringbi
     _ZN6wxFont11SetFaceNameERK8wxString
     _ZN6wxFontD1Ev
+    _ZN6wxIcon15CreateFromHICONEP7HICON__
+    _ZN6wxIconD1Ev
     _ZN6wxMenu4InitEv
     _ZN6wxMenu8DoAppendEP10wxMenuItem
     _ZN6wxMenuD1Ev
@@ -278,6 +280,7 @@ EXPORTS
     _ZN7wxTimer5StartEib
     _ZN7wxTimer8SetOwnerEP12wxEvtHandleri
     _ZN7wxTimerD1Ev
+    _ZN8wxBitmap12CopyFromIconERK6wxIcon20wxBitmapTransparency
     _ZN8wxBitmap15CreateFromImageERK7wxImagei
     _ZN8wxBitmap8UseAlphaEb
     _ZN8wxBitmapD1Ev
@@ -463,6 +466,7 @@ EXPORTS
     _ZNK6wxRect8ContainsEii
     _ZNK7wxEvent12GetClassInfoEv
     _ZNK7wxImage4IsOkEv
+    _ZNK7wxImage5ScaleEii20wxImageResizeQuality
     _ZNK7wxImage7GetDataEv
     _ZNK7wxImage8GetAlphaEv
     _ZNK7wxRegEx7MatchesERK8wxStringi
@@ -541,6 +545,7 @@ EXPORTS
     _ZTV4wxDC DATA
     _ZTV5wxPen DATA
     _ZTV6wxFont DATA
+    _ZTV6wxIcon DATA
     _ZTV6wxMenu DATA
     _ZTV7wxBrush DATA
     _ZTV7wxImage DATA

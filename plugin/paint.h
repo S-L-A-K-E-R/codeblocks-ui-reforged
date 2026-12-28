@@ -21,6 +21,8 @@ void StopPainting();
 /// A cached icon in two inks, `size` pixels square.
 wxBitmap Icon(const std::string& name, int size, const wxColour& ink, const wxColour& accent);
 bool HasIcon(const std::string& name);
+/// Code::Blocks' own logo, taken from the running program.
+wxBitmap ProgramIcon(int size);
 void ClearIconCache();
 
 /// Draws into an off-screen bitmap and copies it to the target when destroyed.

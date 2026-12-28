@@ -109,6 +109,8 @@ public:
     const Theme* Find(const wxString& id) const;
     /// SVG source of an icon, or nullptr.
     const std::string* Icon(const std::string& name) const;
+    /// Is this one of the user's icons, and are they in use?
+    bool IsOwnIcon(const std::string& name) const;
     wxString UserFolder() const;   ///< Where people drop their own .theme and .svg files.
 private:
     void AddFile(const wxString& name, const std::string& content, bool own);

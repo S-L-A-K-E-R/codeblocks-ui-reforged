@@ -69,6 +69,8 @@ All colours are needed. A theme with a missing or mistyped colour is left out of
 
 Put `.svg` files in `%APPDATA%\CodeBlocks\reforged\icons`, named like the [built-in icon](../icons) they replace, and press **Reload files** in the **Appearance** tab. Icons use a 24 × 24 view box. `currentColor` becomes the text colour, `var(--accent)` the accent, and `var(--red)`, `var(--green)`, `var(--yellow)` and `var(--blue)` the signal colours. Lines of width 1.6 follow the **Icon lines** setting.
 
+The logo at the top left is Code::Blocks' own. A file named `logo.svg` in that folder replaces it.
+
 **Export** as a whole setup packs your icons together with your theme.
 
 ## Your own gallery

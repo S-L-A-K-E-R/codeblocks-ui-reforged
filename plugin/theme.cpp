@@ -406,7 +406,7 @@ Library::Import Library::Take(const wxString& path)
                 result.error = one.error;
         } else if (kind == "svg") {
             const std::string name = inner.GetName().ToStdString();
-            if (content.size() >= MostBytes || !Icon(name))   // icons nothing asks for are of no use
+            if (content.size() >= MostBytes || (!Icon(name) && name != "logo"))   // icons nothing asks for are of no use
                 continue;
             wxFileName::Mkdir(icons, wxS_DIR_DEFAULT, wxPATH_MKDIR_FULL);
             result.icons += WriteText(icons + "\\" + inner.GetName() + ".svg", text);
@@ -460,6 +460,11 @@ bool Library::Export(const Theme& theme, const wxString& path) const
     for (const auto& setting : SharedSwitches)
         look << setting.first << " = " << (CurrentLook().*setting.second ? 1 : 0) << "\n";
     return fine && put("look.ini", look.ToStdString()) && zip.Close() && file.Close();
+}
+
+bool Library::IsOwnIcon(const std::string& name) const
+{
+    return CurrentLook().ownIcons && std::find(m_ownIcons.begin(), m_ownIcons.end(), name) != m_ownIcons.end();
 }
 
 bool Library::Remove(const wxString& id)

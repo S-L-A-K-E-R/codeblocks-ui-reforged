@@ -1,6 +1,8 @@
 #include "paint.h"
 #include "theme.h"
 #include <wx/bmpbndl.h>
+#include <wx/icon.h>
+#include <wx/image.h>
 #include <wx/settings.h>
 #include <algorithm>
 using std::min;
@@ -102,6 +104,35 @@ wxBitmap Icon(const std::string& name, int size, const wxColour& ink, const wxCo
     const wxSize pixels(size, size);
     const wxBitmap bitmap = wxBitmapBundle::FromSVG(svg.c_str(), pixels).GetBitmap(pixels);
     cache[key] = bitmap;
+    return bitmap;
+}
+
+wxBitmap ProgramIcon(int size)
+{
+    static std::map<int, wxBitmap> cache;
+    static const wxImage original = [] {
+        // The largest version, so that it stays sharp at every size.
+        wchar_t path[MAX_PATH];
+        GetModuleFileNameW(nullptr, path, MAX_PATH);
+        for (const int wanted : {256, 48, 32}) {
+            HICON handle = nullptr;
+            UINT id = 0;
+            const UINT found = PrivateExtractIconsW(path, 0, wanted, wanted, &handle, &id, 1, 0);
+            if (found == 0 || found == UINT_MAX || !handle)
+                continue;
+            wxIcon icon;
+            icon.CreateFromHICON(handle);
+            const wxImage image = wxBitmap(icon).ConvertToImage();
+            if (image.IsOk())
+                return image;
+        }
+        return wxImage();
+    }();
+    if (!original.IsOk() || size <= 0)
+        return wxBitmap();
+    wxBitmap& bitmap = cache[size];
+    if (!bitmap.IsOk())
+        bitmap = wxBitmap(original.Scale(size, size, wxIMAGE_QUALITY_HIGH));
     return bitmap;
 }
 

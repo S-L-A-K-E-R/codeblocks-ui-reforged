@@ -232,7 +232,12 @@ private:
         const bool active = m_frame->IsActive();
         const int icon = Dip(window, 17);
         const double radius = CurrentLook().Radius();
-        canvas.Icon("reforged", RECT{Dip(window, 10), 0, Dip(window, 38), area.height}, Dip(window, 22), strong, accent);
+        const int logo = Dip(window, 24);
+        const wxBitmap program = Library::Get().IsOwnIcon("logo") ? Icon("logo", logo, strong, accent) : ProgramIcon(logo);
+        if (program.IsOk())
+            canvas.Bitmap(program, Dip(window, 12), (area.height - logo) / 2);
+        else
+            canvas.Icon("reforged", RECT{Dip(window, 10), 0, Dip(window, 38), area.height}, Dip(window, 22), strong, accent);
 
         for (size_t i = 0; i < m_items.size(); ++i) {
             const Item& item = m_items[i];
