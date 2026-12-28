@@ -45,6 +45,9 @@ private:
     void OpenThemeMenu(const wxPoint& corner);
     void OnEditor(CodeBlocksEvent& event);
     void OnIdle(wxIdleEvent& event);
+    void OnShow(wxShowEvent& event);
+    void OnClose(wxCloseEvent& event);
+
     void OnMenu(wxCommandEvent& event);
     void OnSettings(CodeBlocksEvent& event);
     static int ThemeId(const Theme& theme) { return wxXmlResource::GetXRCID("reforgedTheme_" + theme.id); }
@@ -54,7 +57,7 @@ private:
     std::unique_ptr<EditorTheme> m_editors;
     std::unique_ptr<Shell> m_shell;
     wxTimer m_keep;
-    bool m_started = false, m_resting = false;
+    bool m_started = false, m_resting = false, m_closing = false;
     const int m_idPalette = wxNewId(), m_idStudio = wxNewId();
     wxMenu* m_themeMenu = nullptr;
 };
@@ -120,11 +123,14 @@ void ReforgedPlugin::OnAttach()
         manager->GetAppFrame()->CallAfter([this] { Start(); });
     } else {
         manager->RegisterEventSink(cbEVT_APP_STARTUP_DONE, new Sink(this, &ReforgedPlugin::OnSettings));
+        manager->GetAppFrame()->Bind(wxEVT_SHOW, &ReforgedPlugin::OnShow, this);   // the first thing on screen is already ours
+        AwaitFirstShow(static_cast<HWND>(manager->GetAppFrame()->GetHWND()));
     }
 
     m_keep.Bind(wxEVT_TIMER, [this](wxTimerEvent&) { if (m_shell && m_started) m_shell->Keep(); });
     manager->GetAppFrame()->Bind(wxEVT_IDLE, &ReforgedPlugin::OnIdle, this);
     manager->GetAppFrame()->Bind(wxEVT_MENU, &ReforgedPlugin::OnMenu, this);
+    manager->GetAppFrame()->Bind(wxEVT_CLOSE_WINDOW, &ReforgedPlugin::OnClose, this);
 }
 
 void ReforgedPlugin::Start()
@@ -206,6 +212,28 @@ void ReforgedPlugin::OnEditor(CodeBlocksEvent& event)
         m_editors->Style(static_cast<cbEditor*>(editor));
 }
 
+void ReforgedPlugin::OnShow(wxShowEvent& event)
+{
+    event.Skip();
+    if (event.IsShown() && event.GetEventObject() == Manager::Get()->GetAppFrame())
+        Start();
+}
+
+void ReforgedPlugin::OnClose(wxCloseEvent& event)
+{
+    if (m_closing || !m_shell) {
+        event.Skip();
+        return;
+    }
+    m_closing = true;
+    m_shell->StepAside();
+    Manager::Get()->GetAppFrame()->ProcessWindowEvent(event);   // Code::Blocks' own handler
+    if (Manager::IsAppShuttingDown())
+        return;   // this object is gone
+    m_closing = false;
+    m_shell->StepBack();
+}
+
 void ReforgedPlugin::OnIdle(wxIdleEvent& event)
 {
     // Idle events come in bursts; one look at the layout per burst is enough.
@@ -230,7 +258,12 @@ void ReforgedPlugin::OnSettings(CodeBlocksEvent& event)
 {
     event.Skip();
     if (event.GetEventType() == cbEVT_APP_STARTUP_DONE) {
-        Manager::Get()->GetAppFrame()->CallAfter([this] { Start(); });
+        Manager::Get()->GetAppFrame()->CallAfter([this] {
+            if (m_started)
+                ApplyLook();   // whatever other plugins added while starting
+            else
+                Start();
+        });
         return;
     }
     if (!m_started)
@@ -302,6 +335,8 @@ void ReforgedPlugin::OnRelease(bool)
     if (frame) {
         frame->Unbind(wxEVT_IDLE, &ReforgedPlugin::OnIdle, this);
         frame->Unbind(wxEVT_MENU, &ReforgedPlugin::OnMenu, this);
+        frame->Unbind(wxEVT_SHOW, &ReforgedPlugin::OnShow, this);
+        frame->Unbind(wxEVT_CLOSE_WINDOW, &ReforgedPlugin::OnClose, this);
     }
     OnPickTheme({});
     if (Manager::IsAppShuttingDown()) {

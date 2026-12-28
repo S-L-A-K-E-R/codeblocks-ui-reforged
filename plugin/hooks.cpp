@@ -100,6 +100,8 @@ LRESULT CALLBACK QueueProc(HWND window, UINT message, WPARAM wParam, LPARAM lPar
     return 0;
 }
 
+HWND g_awaited = nullptr;
+
 LRESULT CALLBACK WindowHook(int code, WPARAM wParam, LPARAM lParam)
 {
     if (code == HCBT_CREATEWND) {
@@ -107,6 +109,10 @@ LRESULT CALLBACK WindowHook(int code, WPARAM wParam, LPARAM lParam)
             PostMessageW(g_queue, WM_APP, 0, 0);
         g_pending.push_back(reinterpret_cast<HWND>(wParam));
         AttachMenuWindow(reinterpret_cast<HWND>(wParam));
+    } else if (code == HCBT_MINMAX && reinterpret_cast<HWND>(wParam) == g_awaited) {
+        // A window that is first shown maximised gets no other notice before it is on screen.
+        g_awaited = nullptr;
+        SendMessageW(reinterpret_cast<HWND>(wParam), WM_SHOWWINDOW, TRUE, 0);
     } else if (code == HCBT_ACTIVATE) {
         const HWND window = reinterpret_cast<HWND>(wParam);
         AttachTree(window);   // style dialogs before their first paint
@@ -226,6 +232,8 @@ void InstallHooks()
     g_queue = CreateWindowExW(0, QueueClass, L"", 0, 0, 0, 0, 0, HWND_MESSAGE, nullptr, description.hInstance, nullptr);
     g_windowHook = SetWindowsHookExW(WH_CBT, WindowHook, nullptr, GetCurrentThreadId());
 }
+
+void AwaitFirstShow(HWND window) { g_awaited = window; }
 
 void RemoveHooks()
 {

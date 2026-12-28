@@ -18,6 +18,8 @@ namespace reforged {
 /// Starts following window creation and system colour queries. Safe to call twice.
 void InstallHooks();
 void RemoveHooks();
+/// Makes sure `window` hears WM_SHOWWINDOW before it appears, even when it appears maximised.
+void AwaitFirstShow(HWND window);
 /// Plugins loaded later need the colour hook too.
 void PatchModules();
 

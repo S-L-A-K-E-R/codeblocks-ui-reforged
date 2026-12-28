@@ -25,6 +25,8 @@ public:
     /// Brings the layout in line with the current look. `first`: tidy Code::Blocks' default toolbars away.
     void Apply();
     void Remove();
+    void StepAside();              ///< Closing: leaves only Code::Blocks' own layout, for it to save.
+    void StepBack();               ///< Closing was cancelled.
     /// Cheap check run on idle: Code::Blocks rebuilds menus and layouts behind our back.
     void Keep();
     void UpdateArt();              ///< Docking and tab art, after theme or settings changes.
@@ -32,6 +34,7 @@ public:
     TopBar* Bar() const { return m_bar; }
 private:
     void HideToolbars();
+    void AddBars();
     void UpdateWelcome();
     void CaptionFollowsPage();
     ShellActions m_actions;
@@ -39,6 +42,7 @@ private:
     TopBar* m_bar = nullptr;
     ActivityRail* m_rail = nullptr;
     Welcome* m_welcome = nullptr;
+    bool m_aside = false;
 };
 
 /// Runs a Code::Blocks menu command by its resource name.

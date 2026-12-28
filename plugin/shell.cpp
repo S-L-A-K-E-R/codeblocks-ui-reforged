@@ -472,6 +472,14 @@ private:
                     return 0;
                 }
                 break;
+            case WM_WINDOWPOSCHANGED:
+                if (reinterpret_cast<const WINDOWPOS*>(lParam)->flags & SWP_SHOWWINDOW) {
+                    // Code::Blocks goes on loading files right after this; do not leave holes meanwhile.
+                    const LRESULT result = DefSubclassProc(window, message, wParam, lParam);
+                    RedrawWindow(window, nullptr, nullptr, RDW_INVALIDATE | RDW_ERASE | RDW_FRAME | RDW_ALLCHILDREN | RDW_UPDATENOW);
+                    return result;
+                }
+                break;
             case WM_NCHITTEST:
                 if (Merged()) {
                     const LRESULT hit = DefSubclassProc(window, message, wParam, lParam);
@@ -953,10 +961,14 @@ void Shell::UpdateArt()
 
 void Shell::HideToolbars()
 {
-    // Once, on first use. Whoever brings a toolbar back with View > Toolbars keeps it.
     ConfigManager* cfg = Manager::Get()->GetConfigManager("reforged");
-    if (cfg->ReadBool("/tidied", false))
+    if (cfg->ReadBool("/tidied", false)) {
+        // StepAside() put these back in the saved layout. Whoever brings a toolbar back with
+        // View > Toolbars keeps it: it is no longer on the list.
+        for (const wxString& name : cfg->ReadArrayString("/hidden_toolbars"))
+            Docking()->GetPane(name).Hide();
         return;
+    }
     wxArrayString hidden;
     wxAuiPaneInfoArray& panes = Docking()->GetAllPanes();
     for (size_t i = 0; i < panes.GetCount(); ++i)
@@ -966,23 +978,25 @@ void Shell::HideToolbars()
         }
     cfg->Write("/hidden_toolbars", hidden);
     cfg->Write("/tidied", true);
-    wxAuiPaneInfo& side = Docking()->GetPane("ManagementPane");
-    if (side.IsOk())
-        side.BestSize(m_frame->FromDIP(wxSize(280, 400)));
+}
+
+void Shell::AddBars()
+{
+    Docking()->AddPane(m_bar, wxAuiPaneInfo().Name("ReforgedTopBar").Top().Layer(10).Row(0).CaptionVisible(false).PaneBorder(false)
+                                  .DockFixed().Floatable(false).Movable(false).Gripper(false));
+    Docking()->AddPane(m_rail, wxAuiPaneInfo().Name("ReforgedRail").Left().Layer(9).Row(0).CaptionVisible(false).PaneBorder(false)
+                                   .DockFixed().Floatable(false).Movable(false).Gripper(false));
 }
 
 void Shell::Apply()
 {
-    if (!Docking())
+    if (!Docking() || m_aside)
         return;
     if (CurrentLook().shell && !m_bar) {
         HideToolbars();
         m_bar = new TopBar(m_frame, m_actions);
         m_rail = new ActivityRail(m_frame);
-        Docking()->AddPane(m_bar, wxAuiPaneInfo().Name("ReforgedTopBar").Top().Layer(10).Row(0).CaptionVisible(false).PaneBorder(false)
-                                      .DockFixed().Floatable(false).Movable(false).Gripper(false));
-        Docking()->AddPane(m_rail, wxAuiPaneInfo().Name("ReforgedRail").Left().Layer(9).Row(0).CaptionVisible(false).PaneBorder(false)
-                                       .DockFixed().Floatable(false).Movable(false).Gripper(false));
+        AddBars();
     } else if (!CurrentLook().shell && m_bar) {
         Remove();
     }
@@ -1018,6 +1032,38 @@ void Shell::Remove()
         Docking()->GetPane(name).Show();
     cfg->Write("/tidied", false);
     Docking()->Update();
+}
+
+void Shell::StepAside()
+{
+    // Code::Blocks compares its layout with the saved one on exit, asks about differences and saves.
+    // It should find its own layout: no question on every exit, and the toolbars are there again
+    // if the plugin is gone next time.
+    if (!Docking() || !m_bar || m_aside)
+        return;
+    m_aside = true;
+    ConfigManager* cfg = Manager::Get()->GetConfigManager("reforged");
+    wxArrayString hidden;
+    for (const wxString& name : cfg->ReadArrayString("/hidden_toolbars")) {
+        wxAuiPaneInfo& pane = Docking()->GetPane(name);
+        if (pane.IsOk() && !pane.IsShown()) {   // the others were brought back by the user
+            pane.Show();
+            hidden.Add(name);
+        }
+    }
+    cfg->Write("/hidden_toolbars", hidden);
+    Docking()->DetachPane(m_bar);
+    Docking()->DetachPane(m_rail);
+}
+
+void Shell::StepBack()
+{
+    if (!m_aside)
+        return;
+    m_aside = false;
+    HideToolbars();
+    AddBars();
+    Apply();
 }
 
 void Shell::UpdateWelcome()
@@ -1056,7 +1102,7 @@ void Shell::CaptionFollowsPage()
 
 void Shell::Keep()
 {
-    if (!Docking() || m_frame->IsBeingDeleted() || Manager::IsAppShuttingDown())
+    if (!Docking() || m_aside || m_frame->IsBeingDeleted() || Manager::IsAppShuttingDown())
         return;
     UpdateWelcome();
     if (!m_bar)
